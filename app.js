@@ -222,6 +222,7 @@ const I18N = {
   'লগ ইন': 'Log in', 'অ্যাকাউন্ট নেই?': "Don't have an account?", 'নতুন অ্যাকাউন্ট খোলো': 'Create a new account',
   'অ্যাকাউন্ট খোলো': 'Create account', 'আগে থেকেই অ্যাকাউন্ট আছে?': 'Already have an account?', 'লগ ইন করো': 'Log in',
   'Google দিয়ে চালিয়ে যাও': 'Continue with Google', 'অথবা': 'or',
+  'ইমেইল যাচাই': 'Verify your email', 'তোমার ইমেইলে ৬-সংখ্যার যাচাই কোড পাঠানো হয়েছে। কোডটি বসালেই অ্যাকাউন্ট চালু হবে। মেইলে থাকা লিংকে ক্লিক করেও যাচাই করা যাবে।': 'A 6-digit verification code was sent to your email. Enter it to activate your account. You can also verify by clicking the link in the email.', '৬-সংখ্যার কোড': '6-digit code', 'যাচাই করো': 'Verify', 'কোড পাওনি?': "Didn't get the code?", 'আবার কোড পাঠাও': 'Resend code', 'লগ ইন পর্দায় ফিরে যাও': 'Back to the log in screen', '৬-সংখ্যার কোডটি বসাও': 'Enter the 6-digit code', 'কোড মেলেনি — ঠিক করে আবার বসাও': "Code didn't match — check and try again", 'নতুন কোড পাঠানো হয়েছে — ইমেইল দেখো': 'A new code was sent — check your email', 'আবার পাঠানো যায়নি — একটু পরে চেষ্টা করো': "Couldn't resend — try again in a bit",
   'অ্যাকাউন্ট তৈরি! ইমেইলে পাঠানো লিংকে চাপ দিয়ে নিশ্চিত করে তারপর লগ ইন করো।': 'Account created! Tap the link sent to your email to confirm, then log in.',
   'লগ ইন হয়নি — ইমেইল/পাসওয়ার্ড মিলিয়ে আবার চেষ্টা করো': 'Login failed — check your email/password and try again',
   'নাম, ইমেইল আর কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও': 'Enter your name, email and a password of at least 6 characters',
@@ -760,14 +761,14 @@ async function doSignup(){
   if (!name || !email || pass.length < 6) { err.textContent = 'নাম, ইমেইল আর কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও'; return; }
   const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name } } });
   if (error) { err.textContent = 'হয়নি: ' + error.message; return; }
-  if (!data.session) { err.style.color = 'var(--ok)'; err.textContent = 'অ্যাকাউন্ট তৈরি! ইমেইলে পাঠানো লিংকে চাপ দিয়ে নিশ্চিত করে তারপর লগ ইন করো।'; return; }
+  if (!data.session) { renderOtp(email); return; }
   await boot();
 }
 async function doLogin(){
   const email = $('#authEmail').value.trim(), pass = $('#authPass').value;
   const err = $('#authErr');
   const { error } = await sb.auth.signInWithPassword({ email, password: pass });
-  if (error) { err.textContent = 'লগ ইন হয়নি — ইমেইল/পাসওয়ার্ড মিলিয়ে আবার চেষ্টা করো'; return; }
+  if (error) { if (/not confirmed/i.test(error.message || '')) { renderOtp(email); return; } err.textContent = 'লগ ইন হয়নি — ইমেইল/পাসওয়ার্ড মিলিয়ে আবার চেষ্টা করো'; return; }
   await boot();
 }
 // Google sign-in: the Google provider must be enabled in the Supabase dashboard
@@ -778,6 +779,42 @@ async function googleLogin(){
   if (error) { const err = $('#authErr'); if (err) err.textContent = 'Google দিয়ে লগ ইন হয়নি — আবার চেষ্টা করো'; }
 }
 async function doLogout(){ await sb.auth.signOut(); me = null; renderAuth(); }
+
+/* Email-code (OTP) verification: after signup (or an unconfirmed login) the user
+   enters the 6-digit code from the confirmation email; the email's link also works. */
+let pendingOtpEmail = '';
+function renderOtp(email){
+  pendingOtpEmail = email;
+  $('#topbar').innerHTML = ''; $('#navbar').innerHTML = '';
+  view().innerHTML = `<div class="view">
+    <div class="hero"><div class="mark">অ</div>
+      <div style="font-size:25px;font-weight:800;position:relative;z-index:1">আড্ডাBook</div>
+      <p style="font-size:13.5px;opacity:.88;margin-top:5px;position:relative;z-index:1">ইমেইল যাচাই</p></div>
+    <div class="loginbox">
+      <p style="font-size:14px;margin-bottom:6px">তোমার ইমেইলে ৬-সংখ্যার যাচাই কোড পাঠানো হয়েছে। কোডটি বসালেই অ্যাকাউন্ট চালু হবে। মেইলে থাকা লিংকে ক্লিক করেও যাচাই করা যাবে।</p>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:12px">${esc(email)}</p>
+      <input class="field" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="৬-সংখ্যার কোড" style="text-align:center;font-size:22px;letter-spacing:8px">
+      <div id="otpErr" style="color:var(--danger);font-size:13px;margin-bottom:10px"></div>
+      <button class="btn block" onclick="doVerifyOtp()">যাচাই করো</button>
+      <p style="text-align:center;margin-top:15px;font-size:13.5px;color:var(--mut)">কোড পাওনি? <a href="#" onclick="doResendOtp();return false"><b>আবার কোড পাঠাও</b></a></p>
+      <p style="text-align:center;margin-top:8px;font-size:13.5px;color:var(--mut)"><a href="#" onclick="renderAuth('login');return false">লগ ইন পর্দায় ফিরে যাও</a></p>
+    </div>
+    <p style="text-align:center;color:var(--faint);font-size:11.5px;padding:18px 0 6px">© 2026 আড্ডাBook · LIMON Labs</p></div>`;
+}
+async function doVerifyOtp(){
+  const code = $('#otpCode').value.trim();
+  const err = $('#otpErr');
+  if (code.length < 6) { err.textContent = '৬-সংখ্যার কোডটি বসাও'; return; }
+  const { error } = await sb.auth.verifyOtp({ email: pendingOtpEmail, token: code, type: 'signup' });
+  if (error) { err.textContent = 'কোড মেলেনি — ঠিক করে আবার বসাও'; return; }
+  await boot();
+}
+async function doResendOtp(){
+  const err = $('#otpErr');
+  const { error } = await sb.auth.resend({ type: 'signup', email: pendingOtpEmail });
+  if (error) { err.style.color = 'var(--danger)'; err.textContent = 'আবার পাঠানো যায়নি — একটু পরে চেষ্টা করো'; return; }
+  err.style.color = 'var(--ok)'; err.textContent = 'নতুন কোড পাঠানো হয়েছে — ইমেইল দেখো';
+}
 
 /* ---------- V2: HELPERS ---------- */
 let breakTimer = null;
