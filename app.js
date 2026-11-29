@@ -222,7 +222,7 @@ const I18N = {
   'লগ ইন': 'Log in', 'অ্যাকাউন্ট নেই?': "Don't have an account?", 'নতুন অ্যাকাউন্ট খোলো': 'Create a new account',
   'অ্যাকাউন্ট খোলো': 'Create account', 'আগে থেকেই অ্যাকাউন্ট আছে?': 'Already have an account?', 'লগ ইন করো': 'Log in',
   'Google দিয়ে চালিয়ে যাও': 'Continue with Google', 'অথবা': 'or',
-  'ইমেইল যাচাই': 'Verify your email', 'তোমার ইমেইলে ৬-সংখ্যার যাচাই কোড পাঠানো হয়েছে। কোডটি বসালেই অ্যাকাউন্ট চালু হবে। মেইলে থাকা লিংকে ক্লিক করেও যাচাই করা যাবে।': 'A 6-digit verification code was sent to your email. Enter it to activate your account. You can also verify by clicking the link in the email.', '৬-সংখ্যার কোড': '6-digit code', 'যাচাই করো': 'Verify', 'কোড পাওনি?': "Didn't get the code?", 'আবার কোড পাঠাও': 'Resend code', 'লগ ইন পর্দায় ফিরে যাও': 'Back to the log in screen', '৬-সংখ্যার কোডটি বসাও': 'Enter the 6-digit code', 'কোড মেলেনি — ঠিক করে আবার বসাও': "Code didn't match — check and try again", 'নতুন কোড পাঠানো হয়েছে — ইমেইল দেখো': 'A new code was sent — check your email', 'আবার পাঠানো যায়নি — একটু পরে চেষ্টা করো': "Couldn't resend — try again in a bit",
+  'ইমেইল যাচাই': 'Verify your email', 'তোমার ইমেইলে যাচাই কোড পাঠানো হয়েছে। কোডটি বসালেই অ্যাকাউন্ট চালু হবে। মেইলে থাকা লিংকে ক্লিক করেও যাচাই করা যাবে।': 'A verification code was sent to your email. Enter it to activate your account. You can also verify by clicking the link in the email.', 'যাচাই কোড': 'Verification code', 'যাচাই করো': 'Verify', 'কোড পাওনি?': "Didn't get the code?", 'আবার কোড পাঠাও': 'Resend code', 'লগ ইন পর্দায় ফিরে যাও': 'Back to the log in screen', 'কোডটি বসাও': 'Enter the code', 'কোড মেলেনি — ঠিক করে আবার বসাও': "Code didn't match — check and try again", 'নতুন কোড পাঠানো হয়েছে — ইমেইল দেখো': 'A new code was sent — check your email', 'আবার পাঠানো যায়নি — একটু পরে চেষ্টা করো': "Couldn't resend — try again in a bit",
   'অ্যাকাউন্ট তৈরি! ইমেইলে পাঠানো লিংকে চাপ দিয়ে নিশ্চিত করে তারপর লগ ইন করো।': 'Account created! Tap the link sent to your email to confirm, then log in.',
   'লগ ইন হয়নি — ইমেইল/পাসওয়ার্ড মিলিয়ে আবার চেষ্টা করো': 'Login failed — check your email/password and try again',
   'নাম, ইমেইল আর কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও': 'Enter your name, email and a password of at least 6 characters',
@@ -791,9 +791,9 @@ function renderOtp(email){
       <div style="font-size:25px;font-weight:800;position:relative;z-index:1">আড্ডাBook</div>
       <p style="font-size:13.5px;opacity:.88;margin-top:5px;position:relative;z-index:1">ইমেইল যাচাই</p></div>
     <div class="loginbox">
-      <p style="font-size:14px;margin-bottom:6px">তোমার ইমেইলে ৬-সংখ্যার যাচাই কোড পাঠানো হয়েছে। কোডটি বসালেই অ্যাকাউন্ট চালু হবে। মেইলে থাকা লিংকে ক্লিক করেও যাচাই করা যাবে।</p>
+      <p style="font-size:14px;margin-bottom:6px">তোমার ইমেইলে যাচাই কোড পাঠানো হয়েছে। কোডটি বসালেই অ্যাকাউন্ট চালু হবে। মেইলে থাকা লিংকে ক্লিক করেও যাচাই করা যাবে।</p>
       <p style="font-size:13px;color:var(--mut);margin-bottom:12px">${esc(email)}</p>
-      <input class="field" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="৬-সংখ্যার কোড" style="text-align:center;font-size:22px;letter-spacing:8px">
+      <input class="field" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="যাচাই কোড" style="text-align:center;font-size:22px;letter-spacing:6px">
       <div id="otpErr" style="color:var(--danger);font-size:13px;margin-bottom:10px"></div>
       <button class="btn block" onclick="doVerifyOtp()">যাচাই করো</button>
       <p style="text-align:center;margin-top:15px;font-size:13.5px;color:var(--mut)">কোড পাওনি? <a href="#" onclick="doResendOtp();return false"><b>আবার কোড পাঠাও</b></a></p>
@@ -804,7 +804,7 @@ function renderOtp(email){
 async function doVerifyOtp(){
   const code = $('#otpCode').value.trim();
   const err = $('#otpErr');
-  if (code.length < 6) { err.textContent = '৬-সংখ্যার কোডটি বসাও'; return; }
+  if (code.length < 6) { err.textContent = 'কোডটি বসাও'; return; }
   const { error } = await sb.auth.verifyOtp({ email: pendingOtpEmail, token: code, type: 'signup' });
   if (error) { err.textContent = 'কোড মেলেনি — ঠিক করে আবার বসাও'; return; }
   await boot();
