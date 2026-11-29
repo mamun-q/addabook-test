@@ -221,6 +221,7 @@ const I18N = {
   'তোমার নাম': 'Your name', 'ইমেইল': 'Email', 'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)': 'Password (at least 6 characters)',
   'লগ ইন': 'Log in', 'অ্যাকাউন্ট নেই?': "Don't have an account?", 'নতুন অ্যাকাউন্ট খোলো': 'Create a new account',
   'অ্যাকাউন্ট খোলো': 'Create account', 'আগে থেকেই অ্যাকাউন্ট আছে?': 'Already have an account?', 'লগ ইন করো': 'Log in',
+  'Google দিয়ে চালিয়ে যাও': 'Continue with Google', 'অথবা': 'or',
   'অ্যাকাউন্ট তৈরি! ইমেইলে পাঠানো লিংকে চাপ দিয়ে নিশ্চিত করে তারপর লগ ইন করো।': 'Account created! Tap the link sent to your email to confirm, then log in.',
   'লগ ইন হয়নি — ইমেইল/পাসওয়ার্ড মিলিয়ে আবার চেষ্টা করো': 'Login failed — check your email/password and try again',
   'নাম, ইমেইল আর কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও': 'Enter your name, email and a password of at least 6 characters',
@@ -472,7 +473,27 @@ const I18N = {
   '🆔 জাতীয় পরিচয়পত্র (NID) সেবা': '🆔 National ID (NID) services', '📜 জন্ম নিবন্ধন': '📜 Birth registration',
   '🛂 ই-পাসপোর্ট': '🛂 E-passport', '🎓 শিক্ষা বোর্ডের ফলাফল': '🎓 Education board results',
   '👮 বাংলাদেশ পুলিশ': '👮 Bangladesh Police', '🚗 BRTA (ড্রাইভিং লাইসেন্স, গাড়ি)': '🚗 BRTA (driving licence, vehicles)',
-  '💡 বিদ্যুৎ বিল ও সেবা (DESCO)': '💡 Electricity bills & services (DESCO)'
+  '💡 বিদ্যুৎ বিল ও সেবা (DESCO)': '💡 Electricity bills & services (DESCO)',
+  /* EN completion 2026-11-29: chat-info + messaging-settings + edit-profile pages */
+  'পিন': 'Pin', 'সার্চ': 'Search', 'না-পড়া ধরো': 'Mark as unread', 'কন্টাক্ট শেয়ার করো': 'Share contact',
+  'রিড রিসিপ্ট': 'Read receipts', 'চ্যাট মুছো (শুধু তোমার দিক থেকে)': 'Delete chat (only for you)',
+  'কাজসমূহ': 'Actions', 'সাজসজ্জা': 'Customization', 'গোপনীয়তা ও সহায়তা': 'Privacy & support',
+  'কথোপকথন রিপোর্ট করো': 'Report conversation', 'মিডিয়া': 'Media', 'না-পড়া ধরা হয়েছে': 'Marked as unread',
+  'মেসেজিং সেটিংস': 'Messaging settings', 'অ্যাক্টিভ স্ট্যাটাস': 'Active status', 'মেসেজ নোটিফিকেশন': 'Message notifications',
+  'বন্ধ করলে কেউ তোমার অনলাইন থাকা বা টাইপিং দেখবে না — তুমিও অন্য কারোরটা দেখবে না।': "If you turn it off, no one will see when you're online or typing — and you won't see theirs either.",
+  'ইউজারনেম': 'Username', 'বায়ো': 'Bio', 'ক্যাটাগরি': 'Category', 'কাজ / পেশা': 'Work / profession',
+  'পড়াশোনা': 'Education', 'শহর': 'City', 'নিজ শহর': 'Hometown', 'সম্পর্কের অবস্থা': 'Relationship status',
+  'লিঙ্গ': 'Gender', 'ভাষা': 'Languages', 'শখ': 'Hobbies', 'জরুরি যোগাযোগ': 'Emergency contact',
+  'লিঙ্ক': 'Links', 'মৌলিক তথ্য': 'Basic info', 'ব্যক্তিগত তথ্য': 'Personal info', 'লিঙ্কসমূহ': 'Links',
+  'পরিবার': 'Family', 'দেখো / যোগ করো': 'View / add',
+  '🌐 সবাই': '🌐 Everyone', '👥 বন্ধুরা': '👥 Friends', '🔒 শুধু আমি': '🔒 Only me',
+  'কে দেখবে': 'Who can see', 'সংরক্ষণ হয়েছে ✓': 'Saved ✓',
+  'ছবি ওঠেনি': 'Photo upload failed', 'ছবি বদলানো হয়েছে ✓': 'Photo changed ✓',
+  'এটা শুধু তুমিই দেখবে': 'Only you can see this', 'প্রতি লাইনে একটা লিঙ্ক (সর্বোচ্চ ৫টা)': 'One link per line (max 5)',
+  'ইংরেজি ছোট হাতের, সংখ্যা, . আর _ (৩-৩০)': 'Lowercase English, numbers, . and _ (3–30)',
+  'ইউজারনেম ঠিক নেই — আবার দেখো': 'Username is not valid — try again',
+  '+ পরিবারের সদস্য যোগ করো': '+ Add a family member',
+  'Pronouns (যেমন: he/him, she/her)': 'Pronouns (e.g. he/him, she/her)'
 };
 
 /* Anchored patterns for composed UI strings. $1/$2… keep user values & numbers verbatim. */
@@ -484,6 +505,8 @@ const i18nVal = v => I18N_VALS[v] || v;
 const I18N_PATTERNS = [
   [/^(\d+) লাইক$/, (m, n) => n + (n === '1' ? ' like' : ' likes')], [/^(\d+) মন্তব্য$/, (m, n) => n + (n === '1' ? ' comment' : ' comments')], [/^(\d+)টি ভোট$/, (m, n) => n + (n === '1' ? ' vote' : ' votes')],
   [/^(\d+) অক্ষর$/, '$1 characters'], [/^(\d+) জন বন্ধু$/, '$1 friends'], [/^(\d+) জন$/, '$1 people'],
+  [/^(\d+) জন সদস্য$/, '$1 members'], [/^(.+)-এর সাথে গ্রুপ তৈরি$/, 'Create a group with $1'],
+  [/^(.+) \(ঐচ্ছিক\)$/, '$1 (optional)'],
   [/^(\d+) টোকেন$/, '$1 tokens'], [/^🪙 টোকেন: (\d+)$/, '🪙 Tokens: $1'],
   [/^(\d+) টি পোস্ট$/, '$1 posts'], [/^(\d+)% ম্যাচ$/, '$1% match'],
   [/^বাংলাদেশে ট্রেন্ডিং · (\d+)টি পোস্ট$/, 'Trending in Bangladesh · $1 posts'],
@@ -717,6 +740,8 @@ function renderAuth(mode = 'login'){
       <div style="font-size:25px;font-weight:800;position:relative;z-index:1">আড্ডাBook</div>
       <p style="font-size:13.5px;opacity:.88;margin-top:5px;position:relative;z-index:1">বন্ধুদের সাথে প্রতিদিনের আড্ডা, এক জায়গায়</p></div>
     <div class="loginbox">
+      <button class="google-btn" type="button" onclick="googleLogin()"><svg viewBox="0 0 48 48" width="19" height="19" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span>Google দিয়ে চালিয়ে যাও</span></button>
+      <div class="auth-or"><span>অথবা</span></div>
       ${mode === 'signup' ? '<input class="field" id="authName" placeholder="তোমার নাম">' : ''}
       <input class="field" id="authEmail" type="email" placeholder="ইমেইল">
       <input class="field" id="authPass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
@@ -744,6 +769,13 @@ async function doLogin(){
   const { error } = await sb.auth.signInWithPassword({ email, password: pass });
   if (error) { err.textContent = 'লগ ইন হয়নি — ইমেইল/পাসওয়ার্ড মিলিয়ে আবার চেষ্টা করো'; return; }
   await boot();
+}
+// Google sign-in: the Google provider must be enabled in the Supabase dashboard
+// (Authentication → Providers → Google) for this to work; the OAuth client's
+// redirect URI is https://eowrjgdvdntnpgyamuxl.supabase.co/auth/v1/callback.
+async function googleLogin(){
+  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+  if (error) { const err = $('#authErr'); if (err) err.textContent = 'Google দিয়ে লগ ইন হয়নি — আবার চেষ্টা করো'; }
 }
 async function doLogout(){ await sb.auth.signOut(); me = null; renderAuth(); }
 
@@ -1255,8 +1287,11 @@ async function boot(){
   if (!session) { renderAuth(); return; }
   let { data: profile } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
   if (!profile) {
-    const name = session.user.user_metadata?.name || (session.user.email || 'ব্যবহারকারী').split('@')[0];
-    const ins = await sb.from('profiles').insert({ id: session.user.id, name, tokens: 100 }).select().single();
+    const name = session.user.user_metadata?.name || session.user.user_metadata?.full_name || (session.user.email || 'ব্যবহারকারী').split('@')[0];
+    const row = { id: session.user.id, name, tokens: 100 };
+    const avatar = session.user.user_metadata?.avatar_url || session.user.user_metadata?.picture;
+    if (avatar) row.avatar_url = avatar;
+    const ins = await sb.from('profiles').insert(row).select().single();
     profile = ins.data;
   }
   me = profile; profilesCache[me.id] = me;
