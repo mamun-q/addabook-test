@@ -223,6 +223,7 @@ const I18N = {
   'অ্যাকাউন্ট খোলো': 'Create account', 'আগে থেকেই অ্যাকাউন্ট আছে?': 'Already have an account?', 'লগ ইন করো': 'Log in',
   'Google দিয়ে চালিয়ে যাও': 'Continue with Google', 'অথবা': 'or',
   'ইমেইল যাচাই': 'Verify your email', 'তোমার ইমেইলে যাচাই কোড পাঠানো হয়েছে। কোডটি বসালেই অ্যাকাউন্ট চালু হবে। মেইলে থাকা লিংকে ক্লিক করেও যাচাই করা যাবে।': 'A verification code was sent to your email. Enter it to activate your account. You can also verify by clicking the link in the email.', 'যাচাই কোড': 'Verification code', 'যাচাই করো': 'Verify', 'কোড পাওনি?': "Didn't get the code?", 'আবার কোড পাঠাও': 'Resend code', 'লগ ইন পর্দায় ফিরে যাও': 'Back to the log in screen', 'কোডটি বসাও': 'Enter the code', 'কোড মেলেনি — ঠিক করে আবার বসাও': "Code didn't match — check and try again", 'নতুন কোড পাঠানো হয়েছে — ইমেইল দেখো': 'A new code was sent — check your email', 'আবার পাঠানো যায়নি — একটু পরে চেষ্টা করো': "Couldn't resend — try again in a bit",
+  'পাসওয়ার্ড ভুলে গেছ?': 'Forgot your password?', 'পাসওয়ার্ড রিসেট': 'Reset password', 'তোমার অ্যাকাউন্টের ইমেইলটা দাও — ওতে একটা যাচাই কোড পাঠাব।': 'Enter your account email — we will send a verification code to it.', 'কোড পাঠাও': 'Send code', 'ইমেইলটা দাও': 'Enter your email', 'নতুন পাসওয়ার্ড দাও': 'Set a new password', 'তোমার ইমেইলে যাচাই কোড পাঠানো হয়েছে (Spam ফোল্ডারও দেখো)। কোড আর নতুন পাসওয়ার্ড বসাও। মেইলের লিংকে ক্লিক করেও করা যাবে।': 'A verification code was sent to your email (check the Spam folder too). Enter the code and a new password. You can also use the link in the email.', 'নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)': 'New password (at least 6 characters)', 'পাসওয়ার্ড বদলাও': 'Change password', 'নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দাও': 'Give a new password of at least 6 characters', 'পাসওয়ার্ড বদলানো হয়েছে ✓': 'Password changed ✓', 'তোমার নতুন পাসওয়ার্ড বসাও।': 'Enter your new password.', 'হেল্প সেন্টার': 'Help centre', 'লগইন করা ডিভাইস': 'Logged-in devices', 'অ্যাকাউন্ট মুছে ফেলো': 'Delete account', 'আমার কার্যকলাপ': 'My activity', 'আমার সাম্প্রতিক মন্তব্য': 'My recent comments', 'আমার দেওয়া লাইক': 'My likes', 'এখনো কোনো মন্তব্য করোনি': 'You have not commented yet', 'এখনো কোনো লাইক দাওনি': 'You have not liked anything yet', 'এই ডিভাইস': 'This device', 'শেষ লগইন:': 'Last login:', 'কোনো ডিভাইসের রেকর্ড নেই': 'No device records', 'অ্যাকাউন্ট মুছে ফেলবে?': 'Delete your account?', 'হ্যাঁ, নিশ্চিত — মুছে ফেলো': 'Yes, I am sure — delete it', 'থাক, ফিরে যাই': 'No, go back', 'তোমার অ্যাকাউন্ট মোছা হয়েছে': 'Your account has been deleted', 'সাপোর্ট ইনবক্স': 'Support inbox', 'সাহায্য দরকার?': 'Need help?', 'সমস্যা বা প্রশ্ন লিখে পাঠাও — অ্যাডমিন দেখে এখানেই উত্তর দেবে। ইমেইল: addabook.support@gmail.com': 'Write your problem or question — the admin will reply right here. Email: addabook.support@gmail.com', 'তোমার সমস্যা বা প্রশ্ন লেখো...': 'Write your problem or question...', 'পাঠাও': 'Send', 'আমার রিপোর্ট ও অনুরোধ': 'My reports and requests', 'পর্যালোচনায় আছে': 'Under review', 'ব্যবস্থা নেওয়া হয়েছে': 'Action taken', 'বন্ধ করা হয়েছে': 'Closed', 'একটি পোস্টে রিপোর্ট': 'Report on a post', 'একজন ব্যবহারকারীর বিরুদ্ধে রিপোর্ট': 'Report against a user', 'সাহায্যের অনুরোধ': 'Help request', 'অ্যাডমিন:': 'Admin:', 'এখনো কোনো রিপোর্ট করোনি': 'You have not made any reports yet', 'আগে সমস্যাটা লেখো': 'Write the problem first', 'উত্তর দাও': 'Reply', 'ব্যবস্থা হয়েছে': 'Mark actioned', 'রিপোর্টে উত্তর দাও': 'Reply to the report', 'ব্যবহারকারীর জন্য উত্তর লেখো...': 'Write a reply for the user...', 'উত্তর পাঠাও': 'Send reply', 'আগে উত্তর লেখো': 'Write the reply first', 'আমার উত্তর:': 'My reply:',
   'অ্যাকাউন্ট তৈরি! ইমেইলে পাঠানো লিংকে চাপ দিয়ে নিশ্চিত করে তারপর লগ ইন করো।': 'Account created! Tap the link sent to your email to confirm, then log in.',
   'লগ ইন হয়নি — ইমেইল/পাসওয়ার্ড মিলিয়ে আবার চেষ্টা করো': 'Login failed — check your email/password and try again',
   'নাম, ইমেইল আর কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও': 'Enter your name, email and a password of at least 6 characters',
@@ -749,7 +750,8 @@ function renderAuth(mode = 'login'){
       <div id="authErr" style="color:var(--danger);font-size:13px;margin-bottom:10px"></div>
       ${mode === 'login'
         ? `<button class="btn block" onclick="doLogin()">লগ ইন</button>
-           <p style="text-align:center;margin-top:15px;font-size:13.5px;color:var(--mut)">অ্যাকাউন্ট নেই? <a href="#" onclick="renderAuth('signup');return false"><b>নতুন অ্যাকাউন্ট খোলো</b></a></p>`
+           <p style="text-align:center;margin-top:11px;font-size:13.5px;color:var(--mut)"><a href="#" onclick="renderForgot();return false">পাসওয়ার্ড ভুলে গেছ?</a></p>
+           <p style="text-align:center;margin-top:8px;font-size:13.5px;color:var(--mut)">অ্যাকাউন্ট নেই? <a href="#" onclick="renderAuth('signup');return false"><b>নতুন অ্যাকাউন্ট খোলো</b></a></p>`
         : `<button class="btn block" onclick="doSignup()">অ্যাকাউন্ট খোলো</button>
            <p style="text-align:center;margin-top:15px;font-size:13.5px;color:var(--mut)">আগে থেকেই অ্যাকাউন্ট আছে? <a href="#" onclick="renderAuth('login');return false"><b>লগ ইন করো</b></a></p>`}
     </div>
@@ -814,6 +816,80 @@ async function doResendOtp(){
   const { error } = await sb.auth.resend({ type: 'signup', email: pendingOtpEmail });
   if (error) { err.style.color = 'var(--danger)'; err.textContent = 'আবার পাঠানো যায়নি — একটু পরে চেষ্টা করো'; return; }
   err.style.color = 'var(--ok)'; err.textContent = 'নতুন কোড পাঠানো হয়েছে — ইমেইল দেখো';
+}
+
+/* Password reset: email → code (or the email's link) → new password. */
+let pendingResetEmail = '';
+function authShell(sub, inner){
+  $('#topbar').innerHTML = ''; $('#navbar').innerHTML = '';
+  view().innerHTML = `<div class="view">
+    <div class="hero"><div class="mark">অ</div>
+      <div style="font-size:25px;font-weight:800;position:relative;z-index:1">আড্ডাBook</div>
+      <p style="font-size:13.5px;opacity:.88;margin-top:5px;position:relative;z-index:1">${sub}</p></div>
+    <div class="loginbox">${inner}</div>
+    <p style="text-align:center;color:var(--faint);font-size:11.5px;padding:18px 0 6px">© 2026 আড্ডাBook · LIMON Labs</p></div>`;
+}
+function renderForgot(){
+  authShell('পাসওয়ার্ড রিসেট', `
+      <p style="font-size:14px;margin-bottom:12px">তোমার অ্যাকাউন্টের ইমেইলটা দাও — ওতে একটা যাচাই কোড পাঠাব।</p>
+      <input class="field" id="fgEmail" type="email" placeholder="ইমেইল">
+      <div id="fgErr" style="color:var(--danger);font-size:13px;margin-bottom:10px"></div>
+      <button class="btn block" onclick="doForgot()">কোড পাঠাও</button>
+      <p style="text-align:center;margin-top:13px;font-size:13.5px;color:var(--mut)"><a href="#" onclick="renderAuth('login');return false">লগ ইন পর্দায় ফিরে যাও</a></p>`);
+}
+async function doForgot(){
+  const email = $('#fgEmail').value.trim();
+  const err = $('#fgErr');
+  if (!email) { err.textContent = 'ইমেইলটা দাও'; return; }
+  pendingResetEmail = email;
+  await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  renderRecovery();
+}
+function renderRecovery(){
+  authShell('নতুন পাসওয়ার্ড দাও', `
+      <p style="font-size:14px;margin-bottom:6px">তোমার ইমেইলে যাচাই কোড পাঠানো হয়েছে (Spam ফোল্ডারও দেখো)। কোড আর নতুন পাসওয়ার্ড বসাও। মেইলের লিংকে ক্লিক করেও করা যাবে।</p>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:12px">${esc(pendingResetEmail)}</p>
+      <input class="field" id="rcCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="যাচাই কোড" style="text-align:center;font-size:22px;letter-spacing:6px">
+      <input class="field" id="rcPass" type="password" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
+      <div id="rcErr" style="color:var(--danger);font-size:13px;margin-bottom:10px"></div>
+      <button class="btn block" onclick="doRecovery()">পাসওয়ার্ড বদলাও</button>
+      <p style="text-align:center;margin-top:15px;font-size:13.5px;color:var(--mut)">কোড পাওনি? <a href="#" onclick="doForgotResend();return false"><b>আবার কোড পাঠাও</b></a></p>
+      <p style="text-align:center;margin-top:8px;font-size:13.5px;color:var(--mut)"><a href="#" onclick="renderAuth('login');return false">লগ ইন পর্দায় ফিরে যাও</a></p>`);
+}
+async function doForgotResend(){
+  await sb.auth.resetPasswordForEmail(pendingResetEmail, { redirectTo: location.origin + location.pathname });
+  const err = $('#rcErr'); if (err) { err.style.color = 'var(--ok)'; err.textContent = 'নতুন কোড পাঠানো হয়েছে — ইমেইল দেখো'; }
+}
+async function doRecovery(){
+  const code = $('#rcCode').value.trim(), pass = $('#rcPass').value;
+  const err = $('#rcErr');
+  if (code.length < 6) { err.textContent = 'কোডটি বসাও'; return; }
+  if (pass.length < 6) { err.textContent = 'নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দাও'; return; }
+  const { error } = await sb.auth.verifyOtp({ email: pendingResetEmail, token: code, type: 'recovery' });
+  if (error) { err.textContent = 'কোড মেলেনি — ঠিক করে আবার বসাও'; return; }
+  const { error: e2 } = await sb.auth.updateUser({ password: pass });
+  if (e2) { err.textContent = 'পাসওয়ার্ড বদলানো যায়নি — আবার চেষ্টা করো'; return; }
+  toast('পাসওয়ার্ড বদলানো হয়েছে ✓');
+  await boot();
+}
+/* The recovery LINK path lands back here with a recovery session; force a new password. */
+let recoveryMode = false;
+function renderSetPassword(){
+  authShell('নতুন পাসওয়ার্ড দাও', `
+      <p style="font-size:14px;margin-bottom:12px">তোমার নতুন পাসওয়ার্ড বসাও।</p>
+      <input class="field" id="spPass" type="password" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
+      <div id="spErr" style="color:var(--danger);font-size:13px;margin-bottom:10px"></div>
+      <button class="btn block" onclick="doSetPassword()">পাসওয়ার্ড বদলাও</button>`);
+}
+async function doSetPassword(){
+  const pass = $('#spPass').value;
+  const err = $('#spErr');
+  if (pass.length < 6) { err.textContent = 'নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দাও'; return; }
+  const { error } = await sb.auth.updateUser({ password: pass });
+  if (error) { err.textContent = 'পাসওয়ার্ড বদলানো যায়নি — আবার চেষ্টা করো'; return; }
+  recoveryMode = false;
+  toast('পাসওয়ার্ড বদলানো হয়েছে ✓');
+  await boot();
 }
 
 /* ---------- V2: HELPERS ---------- */
@@ -1320,6 +1396,7 @@ function subscribePresence(){
   });
 }
 async function boot(){
+  if (recoveryMode) { renderSetPassword(); return; }
   const { data: { session } } = await sb.auth.getSession();
   if (!session) { renderAuth(); return; }
   let { data: profile } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
@@ -1336,6 +1413,17 @@ async function boot(){
     if (gav) { try { await sb.from('profiles').update({ avatar_url: gav }).eq('id', profile.id); profile.avatar_url = gav; } catch (e) {} }
   }
   me = profile; profilesCache[me.id] = me;
+  // Login devices: remember this browser; a login from a NEW device notifies the owner.
+  try {
+    let dev = localStorage.getItem('adda-device');
+    if (!dev) { dev = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'd' + Date.now() + Math.random().toString(36).slice(2); localStorage.setItem('adda-device', dev); }
+    const { data: known, error: kErr } = await sb.from('login_devices').select('device_id').eq('user_id', me.id);
+    if (!kErr) {
+      const isNew = !(known || []).some(d => d.device_id === dev);
+      await sb.from('login_devices').upsert({ user_id: me.id, device_id: dev, ua: (navigator.userAgent || '').slice(0, 120), last_seen: new Date().toISOString() });
+      if (isNew && (known || []).length > 0) await sb.from('notifications').insert({ user_id: me.id, actor_id: me.id, type: 'login_alert' });
+    }
+  } catch (e) {}
   if (localStorage.getItem('adda-theme') === 'dark') document.documentElement.classList.add('dark');
   if (localStorage.getItem('adda-big') === '1') document.documentElement.classList.add('big');
   await loadMyRelations();
@@ -1363,6 +1451,7 @@ async function boot(){
   go('feed');
 }
 window.addEventListener('popstate', () => { history.pushState(null, '', location.href); closeSheet(); });
+sb.auth.onAuthStateChange((event) => { if (event === 'PASSWORD_RECOVERY') { recoveryMode = true; renderSetPassword(); } });
 document.addEventListener('DOMContentLoaded', () => { history.pushState(null, '', location.href); boot(); });
 
 /* ---------- UPLOAD ---------- */
@@ -1912,7 +2001,7 @@ function doSearch(q){
 }
 
 /* ---------- NOTIFICATIONS ---------- */
-const NOTIF_TEXT = { like: 'তোমার পোস্টে লাইক দিয়েছে', comment: 'তোমার পোস্টে মন্তব্য করেছে', friend_request: 'তোমাকে বন্ধুর অনুরোধ পাঠিয়েছে', friend_accept: 'তোমার বন্ধুর অনুরোধ গ্রহণ করেছে', follow: 'তোমাকে ফলো করেছে', gift: 'তোমাকে ১০০ টোকেন উপহার পাঠিয়েছে', match: 'তোমার সাথে ম্যাচ হয়েছে 💘', message: 'তোমাকে মেসেজ পাঠিয়েছে', anon: '🙈 তোমার কাছে একটা বেনামি প্রশ্ন এসেছে', family: 'তোমাকে পরিবারের সদস্য হিসেবে যোগ করতে চায়' };
+const NOTIF_TEXT = { like: 'তোমার পোস্টে লাইক দিয়েছে', comment: 'তোমার পোস্টে মন্তব্য করেছে', friend_request: 'তোমাকে বন্ধুর অনুরোধ পাঠিয়েছে', friend_accept: 'তোমার বন্ধুর অনুরোধ গ্রহণ করেছে', follow: 'তোমাকে ফলো করেছে', gift: 'তোমাকে ১০০ টোকেন উপহার পাঠিয়েছে', match: 'তোমার সাথে ম্যাচ হয়েছে 💘', message: 'তোমাকে মেসেজ পাঠিয়েছে', anon: '🙈 তোমার কাছে একটা বেনামি প্রশ্ন এসেছে', family: 'তোমাকে পরিবারের সদস্য হিসেবে যোগ করতে চায়', support: 'তোমার রিপোর্টে সাড়া দিয়েছে — সাপোর্ট ইনবক্স দেখো', login_alert: 'নতুন ডিভাইস থেকে তোমার অ্যাকাউন্টে লগইন হয়েছে — তুমি না হলে এখনই পাসওয়ার্ড বদলাও' };
 async function renderNotifs(){
   curView = 'notifs'; renderShell();
   view().innerHTML = `<div class="view"><div style="padding:14px 16px;font-size:18px;font-weight:800">নোটিফিকেশন</div><div id="notifList"><div class="empty">লোড হচ্ছে...</div></div></div>`;
@@ -3203,6 +3292,105 @@ async function toggleHideReads(){
   if (curView === 'settings') renderSettings();
   else if (document.getElementById('ciPage')) chatInfoSheet();
 }
+/* Support inbox: the user sees their own reports + help requests with the admin's
+   status and reply, and can send a free-form help request (reports target_type 'support'). */
+async function renderSupportInbox(){
+  curView = 'support'; renderShell(); window.scrollTo(0, 0);
+  view().innerHTML = `<div class="view"><div style="padding:14px 16px;font-size:18px;font-weight:800;display:flex;align-items:center;gap:9px"><button class="icb" style="width:34px;height:34px" onclick="go('settings')">←</button>সাপোর্ট ইনবক্স</div><div class="empty">লোড হচ্ছে...</div></div>`;
+  const { data: reps } = await sb.from('reports').select('*').eq('reporter', me.id).order('created_at', { ascending: false }).limit(50);
+  const stTxt = { open: 'পর্যালোচনায় আছে', actioned: 'ব্যবস্থা নেওয়া হয়েছে', dismissed: 'বন্ধ করা হয়েছে' };
+  const stCol = { open: 'var(--acc)', actioned: 'var(--ok)', dismissed: 'var(--mut)' };
+  const tgt = x => x.target_type === 'post' ? 'একটি পোস্টে রিপোর্ট' : x.target_type === 'user' ? 'একজন ব্যবহারকারীর বিরুদ্ধে রিপোর্ট' : 'সাহায্যের অনুরোধ';
+  view().innerHTML = `<div class="view">
+    <div style="padding:14px 16px;font-size:18px;font-weight:800;display:flex;align-items:center;gap:9px"><button class="icb" style="width:34px;height:34px" onclick="go('settings')">←</button>সাপোর্ট ইনবক্স</div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:4px">সাহায্য দরকার?</div>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:9px">সমস্যা বা প্রশ্ন লিখে পাঠাও — অ্যাডমিন দেখে এখানেই উত্তর দেবে। ইমেইল: addabook.support@gmail.com</p>
+      <textarea class="field" id="supText" rows="3" placeholder="তোমার সমস্যা বা প্রশ্ন লেখো..."></textarea>
+      <button class="btn block" onclick="sendSupport()">পাঠাও</button>
+    </div>
+    <div class="seclabel">আমার রিপোর্ট ও অনুরোধ</div>
+    <div class="card" style="padding:6px 15px">${(reps && reps.length) ? reps.map(x => `<div style="padding:9px 0;border-bottom:1px solid var(--line2)">
+      <div style="font-size:13.5px"><b>${tgt(x)}</b> <span style="color:var(--mut)">· ${timeAgo(x.created_at)}</span></div>
+      ${x.reason ? `<div style="font-size:13px;color:var(--mut);margin-top:2px">${esc(x.reason)}</div>` : ''}
+      <div style="margin-top:5px"><span class="pill" style="color:${stCol[x.status] || stCol.open}">${stTxt[x.status] || stTxt.open}</span></div>
+      ${x.admin_reply ? `<div style="font-size:13px;margin-top:6px;background:var(--line2);border-radius:9px;padding:8px 10px"><b>অ্যাডমিন:</b> ${esc(x.admin_reply)}</div>` : ''}
+    </div>`).join('') : '<div class="empty">এখনো কোনো রিপোর্ট করোনি</div>'}</div>
+  </div>`;
+}
+async function sendSupport(){
+  const t = $('#supText').value.trim();
+  if (!t) { toast('আগে সমস্যাটা লেখো'); return; }
+  const { error } = await sb.from('reports').insert({ reporter: me.id, target_type: 'support', target_id: '-', reason: t });
+  if (error) { toast('পাঠানো যায়নি'); return; }
+  toast('পাঠানো হয়েছে ✓'); renderSupportInbox();
+}
+/* Help center: plain answers to the questions users actually ask. */
+function renderHelp(){
+  curView = 'help'; renderShell(); window.scrollTo(0, 0);
+  const qa = (q, a) => `<div style="padding:10px 0;border-bottom:1px solid var(--line2)"><div style="font-weight:700;font-size:14px">${q}</div><div style="font-size:13.5px;color:var(--mut);margin-top:3px;line-height:1.6">${a}</div></div>`;
+  view().innerHTML = `<div class="view">
+    <div style="padding:14px 16px;font-size:18px;font-weight:800;display:flex;align-items:center;gap:9px"><button class="icb" style="width:34px;height:34px" onclick="go('settings')">←</button>হেল্প সেন্টার</div>
+    <div class="card" style="padding:6px 15px">
+      ${qa('যাচাই কোড পাইনি — কী করব?', 'প্রথমে ইমেইলের <b>Spam</b> ফোল্ডারটা দেখো — নতুন ঠিকানা বলে মেইল ওখানে যেতে পারে। কোডটা মেইলের বিষয়ের লাইনেই লেখা থাকে। তাও না পেলে যাচাই পর্দায় "আবার কোড পাঠাও" চাপো।')}
+      ${qa('পাসওয়ার্ড ভুলে গেছি — কী করব?', 'লগ ইন পর্দায় "পাসওয়ার্ড ভুলে গেছ?" চাপো। ইমেইলে কোড যাবে — কোড আর নতুন পাসওয়ার্ড বসালেই বদলে যাবে। Google দিয়ে অ্যাকাউন্ট খুললে এই চিন্তাই নেই, Google বোতামেই ঢুকতে পারবে।')}
+      ${qa('টোকেন কীভাবে পাই?', 'প্রতিদিন লগ ইন, পোস্ট, লাইক আর মন্তব্যে টোকেন জমে। সেটিংসে টোকেন ওয়ালেটে পুরো হিসাব দেখা যায়।')}
+      ${qa('কেউ বিরক্ত করলে কী করব?', 'তার প্রোফাইল বা পোস্ট থেকে রিপোর্ট করো — অ্যাডমিন দেখবে, আর তোমার সাপোর্ট ইনবক্সে অবস্থা জানতে পারবে। চাইলে ব্লকও করতে পারো — সেটিংসে ব্লকের তালিকা আছে।')}
+      ${qa('আমার তথ্য কে দেখতে পায়?', 'প্রোফাইল এডিটে প্রতিটা তথ্যের জন্য আলাদা করে ঠিক করা যায় — সবাই, বন্ধুরা, নাকি শুধু আমি।')}
+      ${qa('তাও সাহায্য দরকার হলে?', 'সেটিংস → সাপোর্ট ইনবক্সে লিখে পাঠাও, অথবা ইমেইল করো: <b>addabook.support@gmail.com</b>')}
+    </div>
+    <div class="card" style="padding:6px 15px"><button class="menu-item" onclick="renderSupportInbox()">${ic('hand')} সাপোর্ট ইনবক্সে যাও</button></div>
+  </div>`;
+}
+/* My login devices (login_devices rows written at boot). */
+async function renderDevices(){
+  curView = 'devices'; renderShell(); window.scrollTo(0, 0);
+  view().innerHTML = `<div class="view"><div style="padding:14px 16px;font-size:18px;font-weight:800;display:flex;align-items:center;gap:9px"><button class="icb" style="width:34px;height:34px" onclick="go('settings')">←</button>লগইন করা ডিভাইস</div><div class="empty">লোড হচ্ছে...</div></div>`;
+  const myDev = localStorage.getItem('adda-device');
+  const { data: devs } = await sb.from('login_devices').select('*').eq('user_id', me.id).order('last_seen', { ascending: false }).limit(20);
+  const shortUa = ua => { ua = ua || ''; const br = /Firefox\/[\d.]+/.test(ua) ? 'Firefox' : /Edg\//.test(ua) ? 'Edge' : /Chrome\/[\d.]+/.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'ব্রাউজার'; const os = /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iPhone/iPad' : /Windows/.test(ua) ? 'Windows' : /Mac/.test(ua) ? 'Mac' : ''; return br + (os ? ' · ' + os : ''); };
+  view().innerHTML = `<div class="view">
+    <div style="padding:14px 16px;font-size:18px;font-weight:800;display:flex;align-items:center;gap:9px"><button class="icb" style="width:34px;height:34px" onclick="go('settings')">←</button>লগইন করা ডিভাইস</div>
+    <p style="padding:0 16px 8px;font-size:13px;color:var(--mut)">নতুন ডিভাইস থেকে লগইন হলে তোমাকে নোটিফিকেশন দিয়ে জানানো হয়। অচেনা ডিভাইস দেখলে পাসওয়ার্ড বদলে ফেলো।</p>
+    <div class="card" style="padding:6px 15px">${(devs && devs.length) ? devs.map(d => `<div style="padding:9px 0;border-bottom:1px solid var(--line2);font-size:13.5px"><b>${esc(shortUa(d.ua))}</b>${d.device_id === myDev ? ' <span class="pill" style="color:var(--ok)">এই ডিভাইস</span>' : ''}<br><small style="color:var(--mut)">শেষ লগইন: ${timeAgo(d.last_seen)}</small></div>`).join('') : '<div class="empty">কোনো ডিভাইসের রেকর্ড নেই</div>'}</div>
+  </div>`;
+}
+/* My activity: my recent comments and likes in one place. */
+async function renderMyActivity(){
+  curView = 'activity'; renderShell(); window.scrollTo(0, 0);
+  view().innerHTML = `<div class="view"><div style="padding:14px 16px;font-size:18px;font-weight:800;display:flex;align-items:center;gap:9px"><button class="icb" style="width:34px;height:34px" onclick="go('settings')">←</button>আমার কার্যকলাপ</div><div class="empty">লোড হচ্ছে...</div></div>`;
+  const [{ data: myComments }, { data: myLikes }] = await Promise.all([
+    sb.from('comments').select('*').eq('user_id', me.id).order('created_at', { ascending: false }).limit(20),
+    sb.from('likes').select('*').eq('user_id', me.id).order('created_at', { ascending: false }).limit(20)
+  ]);
+  const postIds = [...new Set([...(myComments || []).map(c => c.post_id), ...(myLikes || []).map(l => l.post_id)])];
+  const postMap = {};
+  if (postIds.length) { const { data: ps } = await sb.from('posts').select('id, body, user_id').in('id', postIds); (ps || []).forEach(p => { postMap[p.id] = p; }); await cacheProfiles((ps || []).map(p => p.user_id)); }
+  const postLine = pid => { const p = postMap[pid]; if (!p) return '<span style="color:var(--mut)">(পোস্টটি আর নেই)</span>'; return `<a href="#" onclick="viewPost('${p.id}');return false" style="color:var(--acc)">${esc((p.body || 'ছবির পোস্ট').slice(0, 60))}</a> <span style="color:var(--mut)">— ${esc(prof(p.user_id).name)}</span>`; };
+  view().innerHTML = `<div class="view">
+    <div style="padding:14px 16px;font-size:18px;font-weight:800;display:flex;align-items:center;gap:9px"><button class="icb" style="width:34px;height:34px" onclick="go('settings')">←</button>আমার কার্যকলাপ</div>
+    <div class="seclabel">আমার সাম্প্রতিক মন্তব্য</div>
+    <div class="card" style="padding:6px 15px">${(myComments && myComments.length) ? myComments.map(c => `<div style="padding:9px 0;border-bottom:1px solid var(--line2);font-size:13.5px">${esc((c.body || '').slice(0, 90))}<br><small style="color:var(--mut)">${timeAgo(c.created_at)} · পোস্ট: </small><small>${postLine(c.post_id)}</small></div>`).join('') : '<div class="empty">এখনো কোনো মন্তব্য করোনি</div>'}</div>
+    <div class="seclabel">আমার দেওয়া লাইক</div>
+    <div class="card" style="padding:6px 15px">${(myLikes && myLikes.length) ? myLikes.map(l => `<div style="padding:9px 0;border-bottom:1px solid var(--line2);font-size:13.5px">${postLine(l.post_id)}<br><small style="color:var(--mut)">${timeAgo(l.created_at)}</small></div>`).join('') : '<div class="empty">এখনো কোনো লাইক দাওনি</div>'}</div>
+  </div>`;
+}
+/* Delete account: rpc_delete_my_account removes the profile (cascading all content) + the auth user. */
+function deleteAccountSheet(){
+  sheet(`<h3 style="color:var(--danger)">অ্যাকাউন্ট মুছে ফেলবে?</h3>
+    <p style="font-size:14px;line-height:1.65">এতে তোমার <b>সব পোস্ট, ছবি, মন্তব্য, বন্ধু আর টোকেন</b> স্থায়ীভাবে মুছে যাবে। এটা আর ফেরত আনা যাবে না।</p>
+    <button class="btn block" style="background:var(--danger)" onclick="deleteAccountFinal()">হ্যাঁ, নিশ্চিত — মুছে ফেলো</button>
+    <button class="btn ghost block" style="margin-top:8px" onclick="closeSheet()">থাক, ফিরে যাই</button>`);
+}
+async function deleteAccountFinal(){
+  const { error } = await sb.rpc('rpc_delete_my_account');
+  if (error) { toast('মোছা যায়নি — আবার চেষ্টা করো'); return; }
+  closeSheet();
+  try { await sb.auth.signOut(); } catch (e) {}
+  me = null;
+  toast('তোমার অ্যাকাউন্ট মোছা হয়েছে');
+  renderAuth();
+}
 async function renderAdmin(){
   if (!me.is_admin) { go('feed'); return; }
   curView = 'admin'; renderShell();
@@ -3222,10 +3410,14 @@ async function renderAdmin(){
     <div class="seclabel">রিপোর্টসমূহ</div>
     <div class="card" style="padding:6px 15px">${(reps || []).length ? reps.map(x => { const rp = prof(x.reporter); return `<div style="padding:9px 0;border-bottom:1px solid var(--line2)">
       <div style="font-size:13.5px"><b>${esc(rp.name)}</b> <span style="color:var(--mut)">· ${timeAgo(x.created_at)}</span></div>
-      <div style="font-size:13px;color:var(--mut);margin:2px 0 7px">${x.target_type === 'post' ? 'একটি পোস্টে' : 'একজন ব্যবহারকারীর বিরুদ্ধে'} রিপোর্ট${x.reason ? ' — ' + esc(x.reason) : ''}</div>
+      <div style="font-size:13px;color:var(--mut);margin:2px 0 5px">${x.target_type === 'post' ? 'একটি পোস্টে রিপোর্ট' : x.target_type === 'user' ? 'একজন ব্যবহারকারীর বিরুদ্ধে রিপোর্ট' : 'সাহায্যের অনুরোধ'}${x.reason ? ' — ' + esc(x.reason) : ''}</div>
+      <div style="margin-bottom:7px"><span class="pill" style="color:${{ open: 'var(--acc)', actioned: 'var(--ok)', dismissed: 'var(--mut)' }[x.status] || 'var(--acc)'}">${{ open: 'পর্যালোচনায় আছে', actioned: 'ব্যবস্থা নেওয়া হয়েছে', dismissed: 'বন্ধ করা হয়েছে' }[x.status] || 'পর্যালোচনায় আছে'}</span></div>
+      ${x.admin_reply ? `<div style="font-size:13px;margin:0 0 7px;background:var(--line2);border-radius:9px;padding:8px 10px"><b>আমার উত্তর:</b> ${esc(x.admin_reply)}</div>` : ''}
       <div style="display:flex;gap:7px;flex-wrap:wrap">
-        ${x.target_type === 'post' ? `<button class="btn ghost sm" onclick="viewPost('${x.target_id}')">পোস্টটি দেখো</button><button class="btn sm" style="background:var(--danger)" onclick="adminDeletePost('${x.id}','${x.target_id}')">পোস্ট মুছো</button>` : `<button class="btn ghost sm" onclick="goProfile('${x.target_id}')">প্রোফাইল দেখো</button>`}
-        <button class="btn ghost sm" onclick="adminDismiss('${x.id}')">রিপোর্ট বাতিল</button>
+        ${x.target_type === 'post' ? `<button class="btn ghost sm" onclick="viewPost('${x.target_id}')">পোস্টটি দেখো</button><button class="btn sm" style="background:var(--danger)" onclick="adminDeletePost('${x.id}','${x.target_id}')">পোস্ট মুছো</button>` : x.target_type === 'user' ? `<button class="btn ghost sm" onclick="goProfile('${x.target_id}')">প্রোফাইল দেখো</button>` : ''}
+        <button class="btn ghost sm" onclick="adminReplySheet('${x.id}','${x.reporter}')">উত্তর দাও</button>
+        ${x.status !== 'actioned' ? `<button class="btn ghost sm" onclick="adminResolve('${x.id}','actioned','${x.reporter}')">ব্যবস্থা হয়েছে</button>` : ''}
+        ${x.status !== 'dismissed' ? `<button class="btn ghost sm" onclick="adminResolve('${x.id}','dismissed','${x.reporter}')">রিপোর্ট বাতিল</button>` : ''}
       </div></div>`; }).join('') : '<div class="empty">কোনো রিপোর্ট নেই</div>'}</div>
     <div class="seclabel">ব্যবহারকারী</div>
     <div class="card" style="padding:6px 15px">${(users || []).map(x => userRow(x, `<span style="display:flex;gap:6px;align-items:center"><span style="display:inline-flex;align-items:center;gap:3px;font-size:12.5px;color:var(--mut)">${ic('wallet', 13)}<b style="color:var(--ink)">${bn(x.tokens || 0)}</b></span><button class="btn ghost sm" onclick="adminTokens('${x.id}')">কয়েন</button><button class="btn ${x.verified ? '' : 'ghost'} sm" onclick="adminToggle('${x.id}','verified',${!!x.verified})">${x.verified ? 'ভেরিফাইড' : 'ভেরিফাই করো'}</button><button class="btn ${x.badge ? '' : 'ghost'} sm" onclick="adminToggle('${x.id}','badge',${!!x.badge})">${x.badge ? 'ব্যাজ সরাও' : 'ব্যাজ দাও'}</button></span>`)).join('')}</div>
@@ -3266,12 +3458,27 @@ async function adminAdjustTokens(uid, dir){
 async function adminDeletePost(repId, postId){
   const { error } = await sb.from('posts').delete().eq('id', postId);
   if (error) { toast('মোছা যায়নি'); return; }
-  await sb.from('reports').delete().eq('id', repId);
+  await sb.from('reports').update({ status: 'actioned' }).eq('id', repId);
   toast('পোস্ট মোছা হয়েছে'); renderAdmin();
 }
-async function adminDismiss(repId){
-  await sb.from('reports').delete().eq('id', repId);
-  toast('রিপোর্ট বাতিল হয়েছে'); renderAdmin();
+async function adminResolve(repId, status, reporter){
+  const { error } = await sb.from('reports').update({ status }).eq('id', repId);
+  if (error) { toast('করা যায়নি'); return; }
+  if (reporter) notify(reporter, 'support');
+  toast('হয়ে গেছে ✓'); renderAdmin();
+}
+function adminReplySheet(repId, reporter){
+  sheet(`<h3>রিপোর্টে উত্তর দাও</h3>
+    <textarea class="field" id="admReply" rows="3" placeholder="ব্যবহারকারীর জন্য উত্তর লেখো..."></textarea>
+    <button class="btn block" onclick="adminReplySave('${repId}','${reporter}')">উত্তর পাঠাও</button>`);
+}
+async function adminReplySave(repId, reporter){
+  const t = $('#admReply').value.trim();
+  if (!t) { toast('আগে উত্তর লেখো'); return; }
+  const { error } = await sb.from('reports').update({ admin_reply: t }).eq('id', repId);
+  if (error) { toast('পাঠানো যায়নি'); return; }
+  if (reporter) notify(reporter, 'support');
+  closeSheet(); toast('উত্তর পাঠানো হয়েছে ✓'); renderAdmin();
 }
 async function renderSettings(){
   curView = 'settings'; renderShell();
@@ -3297,6 +3504,7 @@ async function renderSettings(){
       <button class="menu-item" onclick="go('albums')">${ic('img')} আমার অ্যালবাম</button>
       <button class="menu-item" onclick="go('closefriends')">${ic('heart')} কাছের বন্ধুরা</button>
       <button class="menu-item" onclick="go('anon')">${ic('eyeOff')} বেনামি প্রশ্নের ইনবক্স</button>
+      <button class="menu-item" onclick="renderMyActivity()">${ic('chart')} আমার কার্যকলাপ</button>
       <button class="menu-item" onclick="downloadMyData()">${ic('download')} আমার ডেটা ডাউনলোড</button>
     </div>
     <div class="seclabel">মজা ও শেখা</div>
@@ -3322,6 +3530,10 @@ async function renderSettings(){
       <button class="menu-item" onclick="toggleHideReads()">${ic('eyeOff')} রিড রিসিপ্ট লুকাও<span style="margin-left:auto" class="pill">${me.hide_reads ? 'চালু' : 'বন্ধ'}</span></button>
       <button class="menu-item" onclick="msgPrivacySheet()">${ic('msg')} কে মেসেজ পাঠাতে পারবে <span style="margin-left:auto" class="pill">${{ everyone: 'সবাই', friends: 'শুধু বন্ধুরা', nobody: 'কেউ না' }[me.msg_privacy || 'everyone']}</span></button>
       <button class="menu-item" onclick="msgSettingsSheet()">${ic('msg')} মেসেজিং সেটিংস</button>
+      <button class="menu-item" onclick="renderSupportInbox()">${ic('hand')} সাপোর্ট ইনবক্স</button>
+      <button class="menu-item" onclick="renderHelp()">${ic('help')} হেল্প সেন্টার</button>
+      <button class="menu-item" onclick="renderDevices()">${ic('lock')} লগইন করা ডিভাইস</button>
+      <button class="menu-item" style="color:var(--danger)" onclick="deleteAccountSheet()">${ic('ban')} অ্যাকাউন্ট মুছে ফেলো</button>
       <button class="menu-item" onclick="aboutSheet()">${ic('info')} আড্ডাBook সম্পর্কে</button>
       <button class="menu-item" onclick="logoutEverywhere()">${ic('power')} সব ডিভাইস থেকে লগ আউট</button>
     </div>
