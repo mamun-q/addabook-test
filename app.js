@@ -1294,6 +1294,10 @@ async function boot(){
     const ins = await sb.from('profiles').insert(row).select().single();
     profile = ins.data;
   }
+  if (profile && !profile.avatar_url) {
+    const gav = session.user.user_metadata?.avatar_url || session.user.user_metadata?.picture;
+    if (gav) { try { await sb.from('profiles').update({ avatar_url: gav }).eq('id', profile.id); profile.avatar_url = gav; } catch (e) {} }
+  }
   me = profile; profilesCache[me.id] = me;
   if (localStorage.getItem('adda-theme') === 'dark') document.documentElement.classList.add('dark');
   if (localStorage.getItem('adda-big') === '1') document.documentElement.classList.add('big');
