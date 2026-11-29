@@ -1,7 +1,7 @@
 /* AddaBook service worker — network-first so new builds always arrive when online;
    the cache only helps offline. Bump CACHE + the ?v= shell URLs on every release. */
-const CACHE = 'adda-shell-v34';
-const SHELL = ['./', './index.html', './style.css?v=34', './app.js?v=34', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'adda-shell-v35';
+const SHELL = ['./', './index.html', './style.css?v=35', './app.js?v=35', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

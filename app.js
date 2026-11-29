@@ -4,6 +4,8 @@ const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFz
 /* Landing from an email-confirmation link carries type=signup in the URL hash — capture it
    before the Supabase client consumes the hash, so boot() can show a "verified" message. */
 const confirmedLanding = /type=signup/.test(location.hash || '');
+try { const iu = new URLSearchParams(location.search).get('u'); if (iu) localStorage.setItem('adda-inviter', iu.toLowerCase()); } catch (e) {}
+let justJoined = false;
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
 let a2hsPrompt = null;
@@ -515,7 +517,8 @@ const I18N = {
   'ইংরেজি ছোট হাতের, সংখ্যা, . আর _ (৩-৩০)': 'Lowercase English, numbers, . and _ (3–30)',
   'ইউজারনেম ঠিক নেই — আবার দেখো': 'Username is not valid — try again',
   '+ পরিবারের সদস্য যোগ করো': '+ Add a family member',
-  'Pronouns (যেমন: he/him, she/her)': 'Pronouns (e.g. he/him, she/her)'
+  'Pronouns (যেমন: he/him, she/her)': 'Pronouns (e.g. he/him, she/her)',
+  'ইউজারনেম (ঐচ্ছিক) — যেমন limon.99': 'Username (optional) — e.g. limon.99', 'পাসওয়ার্ড আবার লেখো': 'Type the password again', 'জন্মতারিখ': 'Date of birth', 'শহর / জেলা (ঐচ্ছিক) — যেমন: ঢাকা': 'City / district (optional) — e.g. Dhaka', 'শর্তাবলী ও নীতিমালা': 'Terms & policies', 'তোমার আগ্রহ': 'Your interests', 'বন্ধু আমন্ত্রণ': 'Invite friends', 'দাবি করো': 'Claim', 'সংরক্ষণ করে শুরু করো': 'Save & get started', 'পরে করব': 'Do it later', 'ছবি বসাও': 'Add a photo', 'নিজের সম্পর্কে এক লাইন (বায়ো)': 'One line about yourself (bio)', 'বন্ধুর আমন্ত্রণ কোড (যদি থাকে)': "A friend's invite code (if you have one)", 'বন্ধুর ইউজারনেম': "Friend's username", 'তোমার আমন্ত্রণ লিংক:': 'Your invite link:', 'লিংক কপি করো': 'Copy link', 'বন্ধু আমন্ত্রণ করো': 'Invite friends',
 };
 
 /* Anchored patterns for composed UI strings. $1/$2… keep user values & numbers verbatim. */
@@ -764,9 +767,17 @@ function renderAuth(mode = 'login'){
     <div class="loginbox">
       <button class="google-btn" type="button" onclick="googleLogin()"><svg viewBox="0 0 48 48" width="19" height="19" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span>Google দিয়ে চালিয়ে যাও</span></button>
       <div class="auth-or"><span>অথবা</span></div>
-      ${mode === 'signup' ? '<input class="field" id="authName" placeholder="তোমার নাম">' : ''}
+      ${mode === 'signup' ? `<input class="field" id="authName" placeholder="তোমার নাম">
+      <input class="field" id="authUser" placeholder="ইউজারনেম (ঐচ্ছিক) — যেমন limon.99" autocapitalize="none" oninput="checkUsername()">
+      <div id="userHint" style="font-size:12.5px;margin:-4px 0 8px;min-height:15px"></div>` : ''}
       <input class="field" id="authEmail" type="email" placeholder="ইমেইল">
       <input class="field" id="authPass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
+      ${mode === 'signup' ? `<input class="field" id="authPass2" type="password" placeholder="পাসওয়ার্ড আবার লেখো">
+      <label style="display:block;font-size:12.5px;color:var(--mut);margin:2px 0 4px">জন্মতারিখ</label>
+      <input class="field" id="authDob" type="date">
+      <select class="field" id="authGender"><option value="">লিঙ্গ (ঐচ্ছিক)</option><option>পুরুষ</option><option>মহিলা</option><option>অন্যান্য</option></select>
+      <input class="field" id="authCity" placeholder="শহর / জেলা (ঐচ্ছিক) — যেমন: ঢাকা">
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mut);margin:4px 0 12px"><input type="checkbox" id="authTerms" style="margin-top:2px;width:16px;height:16px"><span>আমি আড্ডাBook-এর <a href="#" onclick="renderTerms();return false">শর্তাবলী ও নীতিমালা</a> পড়েছি এবং মেনে চলতে রাজি</span></label>` : ''}
       <div id="authErr" style="color:var(--danger);font-size:13px;margin-bottom:10px"></div>
       ${mode === 'login'
         ? `<button class="btn block" onclick="doLogin()">লগ ইন</button>
@@ -777,14 +788,59 @@ function renderAuth(mode = 'login'){
     </div>
     <p style="text-align:center;color:var(--faint);font-size:11.5px;padding:18px 0 6px">© 2026 আড্ডাBook · LIMON Labs</p></div>`;
 }
+let userCheckTimer = null;
+async function checkUsername(){
+  const el = $('#authUser'), hint = $('#userHint');
+  if (!el || !hint) return;
+  const v = el.value.trim().toLowerCase();
+  clearTimeout(userCheckTimer);
+  if (!v) { hint.textContent = ''; return; }
+  if (!/^[a-z0-9._]{3,30}$/.test(v)) { hint.style.color = 'var(--danger)'; hint.textContent = 'শুধু ইংরেজি ছোট হাতের অক্ষর, সংখ্যা, . আর _ (৩–৩০ অক্ষর)'; return; }
+  hint.style.color = 'var(--mut)'; hint.textContent = 'যাচাই হচ্ছে...';
+  userCheckTimer = setTimeout(async () => {
+    const { data } = await sb.rpc('rpc_username_taken', { p_username: v });
+    if ($('#authUser') && $('#authUser').value.trim().toLowerCase() !== v) return;
+    if (data) { hint.style.color = 'var(--danger)'; hint.textContent = '✗ এই ইউজারনেমটা নেওয়া হয়ে গেছে — আরেকটা চেষ্টা করো'; }
+    else { hint.style.color = '#16A34A'; hint.textContent = '✓ নামটা খালি আছে'; }
+  }, 500);
+}
 async function doSignup(){
   const name = $('#authName').value.trim(), email = $('#authEmail').value.trim(), pass = $('#authPass').value;
   const err = $('#authErr');
   if (!name || !email || pass.length < 6) { err.textContent = 'নাম, ইমেইল আর কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও'; return; }
-  const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name } } });
+  if ($('#authPass2').value !== pass) { err.textContent = 'দুই ঘরের পাসওয়ার্ড মিলছে না — আবার দেখো'; return; }
+  if (!$('#authTerms').checked) { err.textContent = 'আগে শর্তাবলীতে সম্মতির টিক দাও'; return; }
+  const uname = $('#authUser').value.trim().toLowerCase();
+  if (uname) {
+    if (!/^[a-z0-9._]{3,30}$/.test(uname)) { err.textContent = 'ইউজারনেম ঠিক নেই — ইংরেজি ছোট হাতের, সংখ্যা, . আর _ (৩–৩০)'; return; }
+    const { data: taken } = await sb.rpc('rpc_username_taken', { p_username: uname });
+    if (taken) { err.textContent = 'এই ইউজারনেমটা নেওয়া হয়ে গেছে — আরেকটা বেছে নাও'; return; }
+  }
+  const meta = { name };
+  if (uname) meta.username = uname;
+  const dob = $('#authDob').value; if (dob) meta.birthday = dob;
+  const gender = $('#authGender').value; if (gender) meta.gender = gender;
+  const city = $('#authCity').value.trim(); if (city) meta.city = city;
+  const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: meta } });
   if (error) { err.textContent = 'হয়নি: ' + error.message; return; }
   if (!data.session) { renderOtp(email); return; }
   await boot();
+}
+function renderTerms(){
+  $('#topbar').innerHTML = ''; $('#navbar').innerHTML = '';
+  view().innerHTML = `<div class="view">
+    <div class="card">
+      <button class="btn ghost sm" onclick="renderAuth('signup')">← ফিরে যাও</button>
+      <h3 style="margin:12px 0 8px">শর্তাবলী ও নীতিমালা</h3>
+      <div style="font-size:14px;line-height:1.75;color:var(--mut)">
+      <p><b style="color:var(--tx)">আড্ডাBook</b> বন্ধুদের সাথে আড্ডা, ছবি আর লেখা ভাগ করে নেওয়ার ফ্রি জায়গা। অ্যাকাউন্ট খুললেই তুমি নিচের নিয়মগুলো মেনে নিচ্ছ:</p>
+      <p><b style="color:var(--tx)">তোমার দায়িত্ব</b><br>• সত্য তথ্য দিয়ে অ্যাকাউন্ট খোলো; অন্যের নামে বা ভুয়া পরিচয়ে খুলো না<br>• সবার সাথে সম্মানজনক আচরণ করো — গালি, হুমকি, হয়রানি চলবে না<br>• স্প্যাম, প্রতারণা, ভুয়া খবর ছড়ানো যাবে না<br>• অন্যের ছবি বা লেখা অনুমতি ছাড়া নিজের বলে চালিয়ো না<br>• বেআইনি কোনো কনটেন্ট পোস্ট করা যাবে না</p>
+      <p><b style="color:var(--tx)">আমাদের দায়িত্ব</b><br>• নিয়মভঙ্গের কনটেন্ট সরানো এবং প্রয়োজনে অ্যাকাউন্ট বন্ধ করার অধিকার আমাদের আছে<br>• তোমার ইমেইল ঠিকানা অন্য ব্যবহারকারীদের দেখানো হয় না<br>• পাসওয়ার্ড এনক্রিপ্ট করে রাখা হয় — আমরা তোমার পাসওয়ার্ড দেখতে পাই না</p>
+      <p><b style="color:var(--tx)">তোমার অধিকার</b><br>• যেকোনো সময় সেটিংস থেকে নিজের তথ্য বদলাতে পারো<br>• যেকোনো সময় সেটিংস থেকে পুরো অ্যাকাউন্ট মুছে ফেলতে পারো — সব তথ্য মুছে যাবে<br>• সমস্যায় পড়লে সাপোর্ট ইনবক্সে জানাও</p>
+      <p>সেবাটি সম্পূর্ণ ফ্রি এবং "যেমন আছে" ভিত্তিতে দেওয়া হয়। নিয়ম বদলালে সাইটে জানিয়ে দেওয়া হবে।</p>
+      </div>
+      <button class="btn block" style="margin-top:12px" onclick="renderAuth('signup')">বুঝেছি, ফিরে যাই</button>
+    </div></div>`;
 }
 async function doLogin(){
   const email = $('#authEmail').value.trim(), pass = $('#authPass').value;
@@ -1421,12 +1477,19 @@ async function boot(){
   if (!session) { renderAuth(); return; }
   let { data: profile } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
   if (!profile) {
-    const name = session.user.user_metadata?.name || session.user.user_metadata?.full_name || (session.user.email || 'ব্যবহারকারী').split('@')[0];
+    const md = session.user.user_metadata || {};
+    const name = md.name || md.full_name || (session.user.email || 'ব্যবহারকারী').split('@')[0];
     const row = { id: session.user.id, name, tokens: 100 };
-    const avatar = session.user.user_metadata?.avatar_url || session.user.user_metadata?.picture;
+    const avatar = md.avatar_url || md.picture;
     if (avatar) row.avatar_url = avatar;
-    const ins = await sb.from('profiles').insert(row).select().single();
+    if (md.username) row.username = String(md.username).toLowerCase();
+    if (md.birthday) row.birthday = md.birthday;
+    if (md.gender) row.gender = md.gender;
+    if (md.city) row.city = md.city;
+    let ins = await sb.from('profiles').insert(row).select().single();
+    if (ins.error && row.username) { delete row.username; ins = await sb.from('profiles').insert(row).select().single(); if (!ins.error) setTimeout(() => toast('ইউজারনেমটা অন্য কেউ নিয়ে নিয়েছে — প্রোফাইল এডিটে বদলে নিও'), 1200); }
     profile = ins.data;
+    if (profile) justJoined = true;
   }
   if (profile && !profile.avatar_url) {
     const gav = session.user.user_metadata?.avatar_url || session.user.user_metadata?.picture;
@@ -1466,10 +1529,81 @@ async function boot(){
   subscribePresence();
   startBreakReminder();
   const qu = new URLSearchParams(location.search).get('u');
-  if (qu) {
+  if (qu && !justJoined) {
     const { data: target } = await sb.from('profiles').select('id').eq('username', qu).maybeSingle();
     if (target) { goProfile(target.id); return; }
   }
+  if (justJoined) {
+    const inv = (localStorage.getItem('adda-inviter') || '').trim();
+    if (inv) {
+      localStorage.removeItem('adda-inviter');
+      try { const { data: amt } = await sb.rpc('rpc_claim_invite', { p_username: inv }); if (amt > 0) { me.tokens = (me.tokens || 0) + amt; setTimeout(() => toast('আমন্ত্রণ বোনাস +' + bn(amt) + ' টোকেন 🎉'), 900); } } catch (e) {}
+    }
+    renderWelcome();
+    return;
+  }
+  go('feed');
+}
+/* ---------- WELCOME (new accounts) ---------- */
+const WELCOME_INTERESTS = ['ক্রিকেট','ফুটবল','গান','সিনেমা','বই পড়া','ভ্রমণ','রান্না','ফটোগ্রাফি','কবিতা','খেলাধুলা','প্রযুক্তি','পড়াশোনা'];
+let welcomeInterests = new Set(), welcomePhotoUrl = '';
+function renderWelcome(){
+  curView = 'welcome'; renderShell();
+  const inv = (localStorage.getItem('adda-inviter') || '').trim();
+  view().innerHTML = `<div class="view">
+    <div class="card" style="text-align:center;padding:22px 18px">
+      <div style="font-size:40px">🎉</div>
+      <h3 style="margin:6px 0 4px">স্বাগতম, ${esc(me.name)}!</h3>
+      <p style="color:var(--mut);font-size:13.5px">প্রোফাইলটা একটু সাজিয়ে নাও — চাইলে সব ছেড়েও যেতে পারো</p>
+      <div style="margin:16px auto 6px;width:92px;height:92px">${avatar(me, 92)}</div>
+      <label class="btn ghost sm" style="display:inline-block;cursor:pointer">ছবি বসাও<input type="file" accept="image/*" hidden onchange="welcomePhoto(this)"></label>
+      <textarea class="field" id="wBio" rows="2" placeholder="নিজের সম্পর্কে এক লাইন (বায়ো)" style="margin-top:14px;text-align:left">${esc(me.bio || '')}</textarea>
+    </div>
+    <div class="seclabel">তোমার আগ্রহ</div>
+    <div class="card" style="padding:14px 15px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px">${WELCOME_INTERESTS.map(t => `<button type="button" class="chip" data-wi="${esc(t)}" onclick="welcomeToggle(this)">${esc(t)}</button>`).join('')}</div>
+      <p style="font-size:12px;color:var(--faint);margin-top:8px">পছন্দগুলো তোমার প্রোফাইলের "শখ" হিসেবে থাকবে</p>
+    </div>
+    <div class="seclabel">বন্ধুর আমন্ত্রণ কোড (যদি থাকে)</div>
+    <div class="card" style="padding:14px 15px">
+      <div style="display:flex;gap:8px"><input class="field" id="wInvite" placeholder="বন্ধুর ইউজারনেম" autocapitalize="none" value="${esc(inv)}" style="margin:0"><button class="btn" onclick="welcomeClaim()">দাবি করো</button></div>
+      <p style="font-size:12px;color:var(--faint);margin-top:8px">কোড চললে তুমি আর তোমার বন্ধু — দুজনেই +৫০ টোকেন পাবে</p>
+      <div id="wInviteMsg" style="font-size:13px;margin-top:4px"></div>
+    </div>
+    <button class="btn block" style="margin-top:14px" onclick="welcomeDone()">সংরক্ষণ করে শুরু করো</button>
+    <p style="text-align:center;margin-top:10px"><a href="#" onclick="go('feed');return false">পরে করব</a></p>
+  </div>`;
+}
+function welcomeToggle(btn){
+  const t = btn.dataset.wi;
+  if (welcomeInterests.has(t)) { welcomeInterests.delete(t); btn.classList.remove('on'); }
+  else { welcomeInterests.add(t); btn.classList.add('on'); }
+}
+async function welcomePhoto(inp){
+  const f = inp.files && inp.files[0]; if (!f) return;
+  const url = await uploadImage(f); if (!url) return;
+  welcomePhotoUrl = url;
+  await sb.from('profiles').update({ avatar_url: url }).eq('id', me.id);
+  me.avatar_url = url; profilesCache[me.id] = me;
+  toast('ছবি বসানো হয়েছে ✓'); renderWelcome();
+}
+async function welcomeClaim(){
+  const code = ($('#wInvite').value || '').trim().toLowerCase();
+  const msg = $('#wInviteMsg');
+  if (!code) { msg.style.color = 'var(--danger)'; msg.textContent = 'আগে বন্ধুর ইউজারনেমটা লেখো'; return; }
+  const { data: amt, error } = await sb.rpc('rpc_claim_invite', { p_username: code });
+  if (error || !amt) { msg.style.color = 'var(--danger)'; msg.textContent = 'কোডটা চলল না — ইউজারনেম ঠিক আছে কিনা দেখো (একবারই দাবি করা যায়)'; return; }
+  me.tokens = (me.tokens || 0) + amt;
+  msg.style.color = '#16A34A'; msg.textContent = '✓ বোনাস পেয়ে গেছ: +' + bn(amt) + ' টোকেন 🎉';
+  localStorage.removeItem('adda-inviter');
+}
+async function welcomeDone(){
+  const patch = {};
+  const bio = ($('#wBio') || {}).value || '';
+  if (bio.trim() !== (me.bio || '')) patch.bio = bio.trim();
+  if (welcomeInterests.size) patch.hobbies = [...welcomeInterests].join(', ');
+  if (Object.keys(patch).length) { await sb.from('profiles').update(patch).eq('id', me.id); Object.assign(me, patch); profilesCache[me.id] = me; }
+  toast('প্রোফাইল তৈরি ✓ আড্ডা শুরু করো!');
   go('feed');
 }
 window.addEventListener('popstate', () => { history.pushState(null, '', location.href); closeSheet(); });
@@ -3740,7 +3874,10 @@ async function renderTokens(){
       <div class="earn"><span class="eic">${ic('edit', 20)}</span><div><b>পোস্ট করো</b><small>দিনে সর্বোচ্চ ৫টি পোস্টে</small></div><span class="plus">+১৫</span></div>
       <div class="earn"><span class="eic">${ic('comment', 20)}</span><div><b>মন্তব্য করো</b><small>দিনে সর্বোচ্চ ১০টি</small></div><span class="plus">+৩</span></div>
       <div class="earn"><span class="eic">${ic('sparkles', 20)}</span><div><b>স্বাগত বোনাস</b><small>নতুন অ্যাকাউন্টে একবার</small></div><span class="plus">+১০০</span></div>
+      <div class="earn"><span class="eic">${ic('gift', 20)}</span><div><b>বন্ধু আমন্ত্রণ</b><small>বন্ধু তোমার লিংক/কোডে যোগ দিলে দুজনেই</small></div><span class="plus">+৫০</span></div>
     </div>
+    <div class="seclabel">বন্ধু আমন্ত্রণ</div>
+    <div class="card" style="padding:14px 15px" id="invBox"><div class="empty">লোড হচ্ছে...</div></div>
     <div class="seclabel">টোকেন খরচ করো</div>
     <div class="card" style="padding:6px 15px">
       <div class="earn"><span class="eic">${ic('rocket', 20)}</span><div><b>পোস্ট বুস্ট</b><small>নিজের পোস্টের ⋯ মেনু থেকে, ২৪ ঘণ্টা সবার উপরে</small></div><span class="minus">৫০</span></div>
@@ -3749,6 +3886,18 @@ async function renderTokens(){
     </div>
     <div class="seclabel">ইতিহাস</div>
     <div class="card" id="txnList" style="padding:6px 15px"><div class="empty">লোড হচ্ছে...</div></div></div>`;
+  const invBox = $('#invBox');
+  if (invBox) {
+    if (!me.username) invBox.innerHTML = '<p style="font-size:13.5px;color:var(--mut)">আমন্ত্রণ লিংক পেতে আগে প্রোফাইল এডিটে একটা ইউজারনেম সেট করো — তারপর তোমার লিংক দিয়ে বন্ধু যোগ দিলেই দুজনে +৫০ টোকেন পাবে।</p>';
+    else {
+      const link = profileLink(me.id);
+      const { count } = await sb.from('invites').select('id', { count: 'exact', head: true }).eq('inviter', me.id);
+      invBox.innerHTML = `<p style="font-size:13.5px;margin-bottom:6px">তোমার আমন্ত্রণ লিংক:</p>
+        <p style="font-size:12.5px;word-break:break-all;background:var(--bg2);border-radius:9px;padding:8px 10px">${esc(link)}</p>
+        <button class="btn sm" style="margin-top:8px" onclick="copyProfileLink(me.id)">লিংক কপি করো</button>
+        <p style="font-size:13px;color:var(--mut);margin-top:10px">এখন পর্যন্ত তোমার আমন্ত্রণে যোগ দিয়েছে: <b>${bn(count || 0)} জন</b> · আয়: <b>${bn((count || 0) * 50)} টোকেন</b> (দিনে সর্বোচ্চ ২০ জন)</p>`;
+    }
+  }
   const { data: txns } = await sb.from('token_txns').select('*').eq('user_id', me.id).order('created_at', { ascending: false }).limit(30);
   $('#txnList').innerHTML = (txns || []).length ? txns.map(t => `<div class="earn"><div><b style="font-size:13.5px">${REASONS[t.reason] || esc(t.reason)}</b><small>${timeAgo(t.created_at)}</small></div><span class="${t.amount >= 0 ? 'plus' : 'minus'}">${t.amount >= 0 ? '+' : ''}${bn(t.amount)}</span></div>`).join('') : '<div class="empty">এখনো কোনো লেনদেন নেই</div>';
 }
