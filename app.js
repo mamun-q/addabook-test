@@ -3723,8 +3723,8 @@ async function adminBroadcast(){
   else toast('করা যায়নি');
 }
 async function adminDeletePostDirect(postId){
-  const { error } = await sb.from('posts').delete().eq('id', postId);
-  if (error) { toast('মোছা যায়নি'); return; }
+  const { data, error } = await sb.from('posts').delete().eq('id', postId).select('id');
+  if (error || !data || !data.length) { toast('মোছা যায়নি'); return; }
   toast('পোস্ট মোছা হয়েছে'); renderAdmin();
 }
 async function adminSaveEconomy(){
@@ -3757,11 +3757,11 @@ async function adminSendMsg(uid){
   if (error) { toast('করা যায়নি'); return; }
   closeSheet(); toast('পাঠানো হয়েছে ✓');
 }
-async function adminDeleteComment(id){ const { error } = await sb.from('comments').delete().eq('id', id); if (error) { toast('মোছা যায়নি'); return; } toast('মন্তব্য মোছা হয়েছে'); renderAdmin(); }
-async function adminDeleteGroup(id){ const { error } = await sb.from('groups').delete().eq('id', id); if (error) { toast('মোছা যায়নি'); return; } toast('গ্রুপ মোছা হয়েছে'); renderAdmin(); }
-async function adminDeleteStory(id){ const { error } = await sb.from('stories').delete().eq('id', id); if (error) { toast('মোছা যায়নি'); return; } toast('স্টোরি মোছা হয়েছে'); renderAdmin(); }
-async function adminDeleteListing(id){ const { error } = await sb.from('listings').delete().eq('id', id); if (error) { toast('মোছা যায়নি'); return; } toast('বিজ্ঞাপন মোছা হয়েছে'); renderAdmin(); }
-async function adminTogglePin(id, cur){ const { error } = await sb.from('posts').update({ feed_pinned: !cur }).eq('id', id); if (error) { toast('করা যায়নি'); return; } toast('হয়ে গেছে ✓'); renderAdmin(); }
+async function adminDeleteComment(id){ const { data, error } = await sb.from('comments').delete().eq('id', id).select('id'); if (error || !data || !data.length) { toast('মোছা যায়নি'); return; } toast('মন্তব্য মোছা হয়েছে'); renderAdmin(); }
+async function adminDeleteGroup(id){ const { data, error } = await sb.from('groups').delete().eq('id', id).select('id'); if (error || !data || !data.length) { toast('মোছা যায়নি'); return; } toast('গ্রুপ মোছা হয়েছে'); renderAdmin(); }
+async function adminDeleteStory(id){ const { data, error } = await sb.from('stories').delete().eq('id', id).select('id'); if (error || !data || !data.length) { toast('মোছা যায়নি'); return; } toast('স্টোরি মোছা হয়েছে'); renderAdmin(); }
+async function adminDeleteListing(id){ const { data, error } = await sb.from('listings').delete().eq('id', id).select('id'); if (error || !data || !data.length) { toast('মোছা যায়নি'); return; } toast('বিজ্ঞাপন মোছা হয়েছে'); renderAdmin(); }
+async function adminTogglePin(id, cur){ const { data, error } = await sb.from('posts').update({ feed_pinned: !cur }).eq('id', id).select('id'); if (error || !data || !data.length) { toast('করা যায়নি'); return; } toast('হয়ে গেছে ✓'); renderAdmin(); }
 function adminCsv(kind){
   let rows, name;
   if (kind === 'users') { rows = [['name', 'username', 'tokens', 'joined'], ...adminUsersCache.map(x => [x.name || '', x.username || '', x.tokens || 0, x.created_at || ''])]; name = 'addabook-users.csv'; }
@@ -3831,7 +3831,7 @@ async function renderAdmin(){
       ${(topT.data || []).map(x => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line2);font-size:14px"><span>${esc(x.name)}</span><b>${bn(x.tokens || 0)}</b></div>`).join('')}
     </div>
     <div class="seclabel">সিস্টেম অবস্থা</div>
-    <div class="card" style="padding:12px 15px;font-size:14.5px">সংস্করণ: <b>?v=36</b> · সার্ভার: <b style="color:var(--ok)">ঠিক আছে</b> <span style="color:var(--mut)">(${bn(pingMs)} মিলিসেকেন্ড)</span></div>
+    <div class="card" style="padding:12px 15px;font-size:14.5px">সংস্করণ: <b>?v=37</b> · সার্ভার: <b style="color:var(--ok)">ঠিক আছে</b> <span style="color:var(--mut)">(${bn(pingMs)} মিলিসেকেন্ড)</span></div>
     <div class="seclabel">সুবিধা চালু/বন্ধ</div>
     <div class="card" style="padding:6px 15px">${Object.keys(FEATURE_LABELS).map(k => frow(FEATURE_LABELS[k], featOn(k), `adminToggleFeature('${k}')`)).join('')}${frow('রক্ষণাবেক্ষণ মোড', !!SYSTEM.maintenance, 'adminToggleSystem(\'maintenance\')')}${frow('নতুন সাইনআপ চালু', SYSTEM.signup_open !== false, 'adminToggleSystem(\'signup_open\')')}</div>
     <div class="seclabel">নিষিদ্ধ শব্দ</div>
