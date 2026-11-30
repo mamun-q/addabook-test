@@ -245,7 +245,7 @@ const I18N = {
   'অ্যাকাউন্ট খোলো': 'Create account', 'আগে থেকেই অ্যাকাউন্ট আছে?': 'Already have an account?', 'লগ ইন করো': 'Log in',
   'Google দিয়ে চালিয়ে যাও': 'Continue with Google', 'অথবা': 'or',
   'ইমেইল যাচাই': 'Verify your email', 'তোমার ইমেইলে যাচাই কোড পাঠানো হয়েছে। কোডটি বসালেই অ্যাকাউন্ট চালু হবে। মেইলে থাকা লিংকে ক্লিক করেও যাচাই করা যাবে।': 'A verification code was sent to your email. Enter it to activate your account. You can also verify by clicking the link in the email.', 'যাচাই কোড': 'Verification code', 'যাচাই করো': 'Verify', 'কোড পাওনি?': "Didn't get the code?", 'আবার কোড পাঠাও': 'Resend code', 'লগ ইন পর্দায় ফিরে যাও': 'Back to the log in screen', 'কোডটি বসাও': 'Enter the code', 'কোড মেলেনি — ঠিক করে আবার বসাও': "Code didn't match — check and try again", 'নতুন কোড পাঠানো হয়েছে — ইমেইল দেখো': 'A new code was sent — check your email', 'আবার পাঠানো যায়নি — একটু পরে চেষ্টা করো': "Couldn't resend — try again in a bit",
-  'নোটিফিকেশন বাছাই': 'Notification preferences', 'ইমেইল বদলাও': 'Change email', 'পেজ মুছো': 'Delete page', 'পেজ মুছে ফেলবে?': 'Delete this page?', 'হোম স্ক্রিনে অ্যাপ বসাও': 'Install the app on your home screen', 'ইমেইল যাচাই হয়েছে ✓ স্বাগতম!': 'Email verified ✓ Welcome!', 'স্ক্রিনশট বা ছবি (চাইলে):': 'Screenshot or photo (optional):', 'সংযুক্ত ছবি': 'Attached photo', 'নতুন ইমেইলে যাচাই লিংক পাঠানো হয়েছে ✓': 'A verification link was sent to the new email ✓', 'যাচাই লিংক পাঠাও': 'Send verification link', 'বর্তমান ইমেইল:': 'Current email:', 'কোন ধরনের নোটিফিকেশন পেতে চাও ঠিক করো। সাপোর্টের উত্তর আর লগইন সতর্কতা নিরাপত্তার জন্য সবসময় আসবে।': 'Choose which notifications you want. Support replies and login alerts always arrive for your safety.', 'পাসওয়ার্ড ভুলে গেছ?': 'Forgot your password?', 'পাসওয়ার্ড রিসেট': 'Reset password', 'তোমার অ্যাকাউন্টের ইমেইলটা দাও — ওতে একটা যাচাই কোড পাঠাব।': 'Enter your account email — we will send a verification code to it.', 'কোড পাঠাও': 'Send code', 'ইমেইলটা দাও': 'Enter your email', 'নতুন পাসওয়ার্ড দাও': 'Set a new password', 'তোমার ইমেইলে যাচাই কোড পাঠানো হয়েছে (Spam ফোল্ডারও দেখো)। কোড আর নতুন পাসওয়ার্ড বসাও। মেইলের লিংকে ক্লিক করেও করা যাবে।': 'A verification code was sent to your email (check the Spam folder too). Enter the code and a new password. You can also use the link in the email.', 'নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)': 'New password (at least 6 characters)', 'পাসওয়ার্ড বদলাও': 'Change password', 'নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দাও': 'Give a new password of at least 6 characters', 'পাসওয়ার্ড বদলানো হয়েছে ✓': 'Password changed ✓', 'তোমার নতুন পাসওয়ার্ড বসাও।': 'Enter your new password.', 'হেল্প সেন্টার': 'Help centre', 'লগইন করা ডিভাইস': 'Logged-in devices', 'অ্যাকাউন্ট মুছে ফেলো': 'Delete account', 'আমার কার্যকলাপ': 'My activity', 'আমার সাম্প্রতিক মন্তব্য': 'My recent comments', 'আমার দেওয়া লাইক': 'My likes', 'এখনো কোনো মন্তব্য করোনি': 'You have not commented yet', 'এখনো কোনো লাইক দাওনি': 'You have not liked anything yet', 'এই ডিভাইস': 'This device', 'শেষ লগইন:': 'Last login:', 'কোনো ডিভাইসের রেকর্ড নেই': 'No device records', 'অ্যাকাউন্ট মুছে ফেলবে?': 'Delete your account?', 'হ্যাঁ, নিশ্চিত — মুছে ফেলো': 'Yes, I am sure — delete it', 'থাক, ফিরে যাই': 'No, go back', 'তোমার অ্যাকাউন্ট মোছা হয়েছে': 'Your account has been deleted', 'সাপোর্ট ইনবক্স': 'Support inbox', 'সাহায্য দরকার?': 'Need help?', 'সমস্যা বা প্রশ্ন লিখে পাঠাও — অ্যাডমিন দেখে এখানেই উত্তর দেবে। ইমেইল: addabook.support@gmail.com': 'Write your problem or question — the admin will reply right here. Email: addabook.support@gmail.com', 'তোমার সমস্যা বা প্রশ্ন লেখো...': 'Write your problem or question...', 'পাঠাও': 'Send', 'আমার রিপোর্ট ও অনুরোধ': 'My reports and requests', 'পর্যালোচনায় আছে': 'Under review', 'ব্যবস্থা নেওয়া হয়েছে': 'Action taken', 'বন্ধ করা হয়েছে': 'Closed', 'একটি পোস্টে রিপোর্ট': 'Report on a post', 'একজন ব্যবহারকারীর বিরুদ্ধে রিপোর্ট': 'Report against a user', 'সাহায্যের অনুরোধ': 'Help request', 'অ্যাডমিন:': 'Admin:', 'এখনো কোনো রিপোর্ট করোনি': 'You have not made any reports yet', 'আগে সমস্যাটা লেখো': 'Write the problem first', 'উত্তর দাও': 'Reply', 'ব্যবস্থা হয়েছে': 'Mark actioned', 'রিপোর্টে উত্তর দাও': 'Reply to the report', 'ব্যবহারকারীর জন্য উত্তর লেখো...': 'Write a reply for the user...', 'উত্তর পাঠাও': 'Send reply', 'আগে উত্তর লেখো': 'Write the reply first', 'আমার উত্তর:': 'My reply:',
+  'নোটিফিকেশন বাছাই': 'Notification preferences', 'ইমেইল বদলাও': 'Change email', 'পেজ মুছো': 'Delete page', 'পেজ মুছে ফেলবে?': 'Delete this page?', 'হোম স্ক্রিনে অ্যাপ বসাও': 'Install the app on your home screen', 'পেজ সুবিধাটি আপাতত বন্ধ আছে': 'Pages are turned off for now', 'ইমেইল যাচাই হয়েছে ✓ স্বাগতম!': 'Email verified ✓ Welcome!', 'স্ক্রিনশট বা ছবি (চাইলে):': 'Screenshot or photo (optional):', 'সংযুক্ত ছবি': 'Attached photo', 'নতুন ইমেইলে যাচাই লিংক পাঠানো হয়েছে ✓': 'A verification link was sent to the new email ✓', 'যাচাই লিংক পাঠাও': 'Send verification link', 'বর্তমান ইমেইল:': 'Current email:', 'কোন ধরনের নোটিফিকেশন পেতে চাও ঠিক করো। সাপোর্টের উত্তর আর লগইন সতর্কতা নিরাপত্তার জন্য সবসময় আসবে।': 'Choose which notifications you want. Support replies and login alerts always arrive for your safety.', 'পাসওয়ার্ড ভুলে গেছ?': 'Forgot your password?', 'পাসওয়ার্ড রিসেট': 'Reset password', 'তোমার অ্যাকাউন্টের ইমেইলটা দাও — ওতে একটা যাচাই কোড পাঠাব।': 'Enter your account email — we will send a verification code to it.', 'কোড পাঠাও': 'Send code', 'ইমেইলটা দাও': 'Enter your email', 'নতুন পাসওয়ার্ড দাও': 'Set a new password', 'তোমার ইমেইলে যাচাই কোড পাঠানো হয়েছে (Spam ফোল্ডারও দেখো)। কোড আর নতুন পাসওয়ার্ড বসাও। মেইলের লিংকে ক্লিক করেও করা যাবে।': 'A verification code was sent to your email (check the Spam folder too). Enter the code and a new password. You can also use the link in the email.', 'নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)': 'New password (at least 6 characters)', 'পাসওয়ার্ড বদলাও': 'Change password', 'নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দাও': 'Give a new password of at least 6 characters', 'পাসওয়ার্ড বদলানো হয়েছে ✓': 'Password changed ✓', 'তোমার নতুন পাসওয়ার্ড বসাও।': 'Enter your new password.', 'হেল্প সেন্টার': 'Help centre', 'লগইন করা ডিভাইস': 'Logged-in devices', 'অ্যাকাউন্ট মুছে ফেলো': 'Delete account', 'আমার কার্যকলাপ': 'My activity', 'আমার সাম্প্রতিক মন্তব্য': 'My recent comments', 'আমার দেওয়া লাইক': 'My likes', 'এখনো কোনো মন্তব্য করোনি': 'You have not commented yet', 'এখনো কোনো লাইক দাওনি': 'You have not liked anything yet', 'এই ডিভাইস': 'This device', 'শেষ লগইন:': 'Last login:', 'কোনো ডিভাইসের রেকর্ড নেই': 'No device records', 'অ্যাকাউন্ট মুছে ফেলবে?': 'Delete your account?', 'হ্যাঁ, নিশ্চিত — মুছে ফেলো': 'Yes, I am sure — delete it', 'থাক, ফিরে যাই': 'No, go back', 'তোমার অ্যাকাউন্ট মোছা হয়েছে': 'Your account has been deleted', 'সাপোর্ট ইনবক্স': 'Support inbox', 'সাহায্য দরকার?': 'Need help?', 'সমস্যা বা প্রশ্ন লিখে পাঠাও — অ্যাডমিন দেখে এখানেই উত্তর দেবে। ইমেইল: addabook.support@gmail.com': 'Write your problem or question — the admin will reply right here. Email: addabook.support@gmail.com', 'তোমার সমস্যা বা প্রশ্ন লেখো...': 'Write your problem or question...', 'পাঠাও': 'Send', 'আমার রিপোর্ট ও অনুরোধ': 'My reports and requests', 'পর্যালোচনায় আছে': 'Under review', 'ব্যবস্থা নেওয়া হয়েছে': 'Action taken', 'বন্ধ করা হয়েছে': 'Closed', 'একটি পোস্টে রিপোর্ট': 'Report on a post', 'একজন ব্যবহারকারীর বিরুদ্ধে রিপোর্ট': 'Report against a user', 'সাহায্যের অনুরোধ': 'Help request', 'অ্যাডমিন:': 'Admin:', 'এখনো কোনো রিপোর্ট করোনি': 'You have not made any reports yet', 'আগে সমস্যাটা লেখো': 'Write the problem first', 'উত্তর দাও': 'Reply', 'ব্যবস্থা হয়েছে': 'Mark actioned', 'রিপোর্টে উত্তর দাও': 'Reply to the report', 'ব্যবহারকারীর জন্য উত্তর লেখো...': 'Write a reply for the user...', 'উত্তর পাঠাও': 'Send reply', 'আগে উত্তর লেখো': 'Write the reply first', 'আমার উত্তর:': 'My reply:',
   'অ্যাকাউন্ট তৈরি! ইমেইলে পাঠানো লিংকে চাপ দিয়ে নিশ্চিত করে তারপর লগ ইন করো।': 'Account created! Tap the link sent to your email to confirm, then log in.',
   'লগ ইন হয়নি — ইমেইল/পাসওয়ার্ড মিলিয়ে আবার চেষ্টা করো': 'Login failed — check your email/password and try again',
   'নাম, ইমেইল আর কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও': 'Enter your name, email and a password of at least 6 characters',
@@ -1134,6 +1134,7 @@ async function addAlbumPhoto(albumId, input){
   openAlbum(albumId);
 }
 async function renderPages(){
+  toast('পেজ সুবিধাটি আপাতত বন্ধ আছে'); renderFeed(); return; // Pages disabled by Limon's order 2026-11-30
   curView = 'pages'; renderShell();
   view().innerHTML = `<div class="view"><div style="padding:14px 16px 0;font-size:18px;font-weight:800">${ic('file', 19)} পেজ</div>
     <div style="padding:12px 12px 0"><button class="btn block" onclick="createPageSheet()">+ নতুন পেজ বানাও</button></div>
@@ -1153,6 +1154,7 @@ async function createPage(){
   closeSheet(); toast('পেজ তৈরি ✓'); renderPages();
 }
 async function renderPageDetail(pageId){
+  toast('পেজ সুবিধাটি আপাতত বন্ধ আছে'); renderFeed(); return; // Pages disabled 2026-11-30
   curView = 'pages'; renderShell();
   const { data: pg } = await sb.from('pages').select('*').eq('id', pageId).single();
   if (!pg) { renderPages(); return; }
@@ -1496,6 +1498,21 @@ async function boot(){
     if (gav) { try { await sb.from('profiles').update({ avatar_url: gav }).eq('id', profile.id); profile.avatar_url = gav; } catch (e) {} }
   }
   me = profile; profilesCache[me.id] = me;
+  if (!justJoined) {
+    const md2 = session.user.user_metadata || {};
+    const patch = {};
+    if (!me.username && md2.username) patch.username = String(md2.username).toLowerCase();
+    if (!me.birthday && md2.birthday) patch.birthday = md2.birthday;
+    if (!me.gender && md2.gender) patch.gender = md2.gender;
+    if (!me.city && md2.city) patch.city = md2.city;
+    if (Object.keys(patch).length) {
+      const r1 = await sb.from('profiles').update(patch).eq('id', me.id).select().single();
+      if (!r1.error && r1.data) { me = r1.data; profilesCache[me.id] = me; }
+      else if (patch.username) { delete patch.username; const r2 = await sb.from('profiles').update(patch).eq('id', me.id).select().single(); if (!r2.error && r2.data) { me = r2.data; profilesCache[me.id] = me; } }
+    }
+    const ageMs = Date.now() - new Date(me.created_at).getTime();
+    if (ageMs >= 0 && ageMs < 24 * 3600 * 1000 && localStorage.getItem('adda-welcomed-' + me.id) !== '1') justJoined = true;
+  }
   myEmail = session.user.email || '';
   if (confirmedLanding) setTimeout(() => toast('ইমেইল যাচাই হয়েছে ✓ স্বাগতম!'), 600);
   // Login devices: remember this browser; a login from a NEW device notifies the owner.
@@ -1571,7 +1588,7 @@ function renderWelcome(){
       <div id="wInviteMsg" style="font-size:13px;margin-top:4px"></div>
     </div>
     <button class="btn block" style="margin-top:14px" onclick="welcomeDone()">সংরক্ষণ করে শুরু করো</button>
-    <p style="text-align:center;margin-top:10px"><a href="#" onclick="go('feed');return false">পরে করব</a></p>
+    <p style="text-align:center;margin-top:10px"><a href="#" onclick="localStorage.setItem('adda-welcomed-' + me.id, '1');go('feed');return false">পরে করব</a></p>
   </div>`;
 }
 function welcomeToggle(btn){
@@ -1603,6 +1620,7 @@ async function welcomeDone(){
   if (bio.trim() !== (me.bio || '')) patch.bio = bio.trim();
   if (welcomeInterests.size) patch.hobbies = [...welcomeInterests].join(', ');
   if (Object.keys(patch).length) { await sb.from('profiles').update(patch).eq('id', me.id); Object.assign(me, patch); profilesCache[me.id] = me; }
+  localStorage.setItem('adda-welcomed-' + me.id, '1');
   toast('প্রোফাইল তৈরি ✓ আড্ডা শুরু করো!');
   go('feed');
 }
@@ -2039,7 +2057,6 @@ async function renderFeed(tagFilter = null){
       <button class="btn ghost sm" style="flex:1" onclick="go('market')">${ic('bag', 15)} বাজার</button>
       <button class="btn ghost sm" style="flex:1" onclick="go('service')">${ic('hand', 15)} সেবা বোর্ড</button>
       <button class="btn ghost sm" style="flex:1" onclick="go('events')">${ic('calendar', 15)} ইভেন্ট</button>
-      <button class="btn ghost sm" style="flex:1" onclick="go('pages')">${ic('file', 15)} পেজ</button>
     </div>
     ${tagFilter ? `<div style="padding:12px 16px 0;font-size:14px">ট্যাগ: <b>#${esc(tagFilter)}</b> <a href="#" onclick="renderFeed();return false">${ic('x', 13)} সব দেখো</a></div>` : ''}
     <div id="feedBanners" style="padding:12px 12px 0"></div>
@@ -3728,7 +3745,6 @@ async function renderSettings(){
     <div class="seclabel">কমিউনিটি</div>
     <div class="card" style="padding:6px 15px">
       <button class="menu-item" onclick="go('groups')">${ic('users')} গ্রুপ</button>
-      <button class="menu-item" onclick="go('pages')">${ic('file')} পেজ</button>
       <button class="menu-item" onclick="go('events')">${ic('calendar')} ইভেন্ট</button>
       <button class="menu-item" onclick="go('market')">${ic('bag')} আড্ডা বাজার</button>
       <button class="menu-item" onclick="go('service')">${ic('hand')} সেবা বোর্ড (রক্ত · হারানো · চাকরি)</button>
