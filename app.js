@@ -6,6 +6,29 @@ const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFz
 const confirmedLanding = /type=signup/.test(location.hash || '');
 try { const iu = new URLSearchParams(location.search).get('u'); if (iu) localStorage.setItem('adda-inviter', iu.toLowerCase()); } catch (e) {}
 let justJoined = false;
+/* Admin-controlled site settings (app_settings table): feature switches + announcement.
+   Defaults mirror the seeded rows so the app behaves correctly before/without a fetch. */
+let FEATURES = { pages: false, events: true, market: true, service: true, gov: true, dating: true, groups: true };
+const FEATURE_LABELS = { pages: 'পেজ', events: 'ইভেন্ট', market: 'আড্ডা বাজার', service: 'সেবা বোর্ড', gov: 'সরকারি সেবা', dating: 'মনের মানুষ', groups: 'গ্রুপ' };
+let ANNOUNCEMENT = { text: '', on: false };
+let BADWORDS = [];
+let ECONOMY = { login: 10, post: 15, comment: 3, invite: 50, quiz: 30 };
+let SYSTEM = { maintenance: false, signup_open: true };
+function hasBadWord(t){ if (!BADWORDS.length || !t) return false; const low = String(t).toLowerCase(); return BADWORDS.some(w => w && low.includes(String(w).toLowerCase())); }
+function suspendedBlock(){ if (me && me.suspended) { toast('তোমার অ্যাকাউন্ট স্থগিত আছে — সাপোর্টে যোগাযোগ করো'); return true; } return false; }
+function featOn(k){ return FEATURES[k] !== false; }
+async function loadSettings(){
+  try {
+    const { data } = await sb.from('app_settings').select('key,value');
+    (data || []).forEach(r => {
+      if (r.key === 'features' && r.value) FEATURES = { ...FEATURES, ...r.value };
+      if (r.key === 'announcement' && r.value) ANNOUNCEMENT = { ...ANNOUNCEMENT, ...r.value };
+      if (r.key === 'badwords' && r.value) BADWORDS = Array.isArray(r.value.words) ? r.value.words : [];
+      if (r.key === 'system' && r.value) SYSTEM = { ...SYSTEM, ...r.value };
+      if (r.key === 'economy' && r.value) ECONOMY = { ...ECONOMY, ...r.value };
+    });
+  } catch (e) {}
+}
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
 let a2hsPrompt = null;
@@ -245,7 +268,7 @@ const I18N = {
   'অ্যাকাউন্ট খোলো': 'Create account', 'আগে থেকেই অ্যাকাউন্ট আছে?': 'Already have an account?', 'লগ ইন করো': 'Log in',
   'Google দিয়ে চালিয়ে যাও': 'Continue with Google', 'অথবা': 'or',
   'ইমেইল যাচাই': 'Verify your email', 'তোমার ইমেইলে যাচাই কোড পাঠানো হয়েছে। কোডটি বসালেই অ্যাকাউন্ট চালু হবে। মেইলে থাকা লিংকে ক্লিক করেও যাচাই করা যাবে।': 'A verification code was sent to your email. Enter it to activate your account. You can also verify by clicking the link in the email.', 'যাচাই কোড': 'Verification code', 'যাচাই করো': 'Verify', 'কোড পাওনি?': "Didn't get the code?", 'আবার কোড পাঠাও': 'Resend code', 'লগ ইন পর্দায় ফিরে যাও': 'Back to the log in screen', 'কোডটি বসাও': 'Enter the code', 'কোড মেলেনি — ঠিক করে আবার বসাও': "Code didn't match — check and try again", 'নতুন কোড পাঠানো হয়েছে — ইমেইল দেখো': 'A new code was sent — check your email', 'আবার পাঠানো যায়নি — একটু পরে চেষ্টা করো': "Couldn't resend — try again in a bit",
-  'নোটিফিকেশন বাছাই': 'Notification preferences', 'ইমেইল বদলাও': 'Change email', 'পেজ মুছো': 'Delete page', 'পেজ মুছে ফেলবে?': 'Delete this page?', 'হোম স্ক্রিনে অ্যাপ বসাও': 'Install the app on your home screen', 'পেজ সুবিধাটি আপাতত বন্ধ আছে': 'Pages are turned off for now', 'ইমেইল যাচাই হয়েছে ✓ স্বাগতম!': 'Email verified ✓ Welcome!', 'স্ক্রিনশট বা ছবি (চাইলে):': 'Screenshot or photo (optional):', 'সংযুক্ত ছবি': 'Attached photo', 'নতুন ইমেইলে যাচাই লিংক পাঠানো হয়েছে ✓': 'A verification link was sent to the new email ✓', 'যাচাই লিংক পাঠাও': 'Send verification link', 'বর্তমান ইমেইল:': 'Current email:', 'কোন ধরনের নোটিফিকেশন পেতে চাও ঠিক করো। সাপোর্টের উত্তর আর লগইন সতর্কতা নিরাপত্তার জন্য সবসময় আসবে।': 'Choose which notifications you want. Support replies and login alerts always arrive for your safety.', 'পাসওয়ার্ড ভুলে গেছ?': 'Forgot your password?', 'পাসওয়ার্ড রিসেট': 'Reset password', 'তোমার অ্যাকাউন্টের ইমেইলটা দাও — ওতে একটা যাচাই কোড পাঠাব।': 'Enter your account email — we will send a verification code to it.', 'কোড পাঠাও': 'Send code', 'ইমেইলটা দাও': 'Enter your email', 'নতুন পাসওয়ার্ড দাও': 'Set a new password', 'তোমার ইমেইলে যাচাই কোড পাঠানো হয়েছে (Spam ফোল্ডারও দেখো)। কোড আর নতুন পাসওয়ার্ড বসাও। মেইলের লিংকে ক্লিক করেও করা যাবে।': 'A verification code was sent to your email (check the Spam folder too). Enter the code and a new password. You can also use the link in the email.', 'নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)': 'New password (at least 6 characters)', 'পাসওয়ার্ড বদলাও': 'Change password', 'নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দাও': 'Give a new password of at least 6 characters', 'পাসওয়ার্ড বদলানো হয়েছে ✓': 'Password changed ✓', 'তোমার নতুন পাসওয়ার্ড বসাও।': 'Enter your new password.', 'হেল্প সেন্টার': 'Help centre', 'লগইন করা ডিভাইস': 'Logged-in devices', 'অ্যাকাউন্ট মুছে ফেলো': 'Delete account', 'আমার কার্যকলাপ': 'My activity', 'আমার সাম্প্রতিক মন্তব্য': 'My recent comments', 'আমার দেওয়া লাইক': 'My likes', 'এখনো কোনো মন্তব্য করোনি': 'You have not commented yet', 'এখনো কোনো লাইক দাওনি': 'You have not liked anything yet', 'এই ডিভাইস': 'This device', 'শেষ লগইন:': 'Last login:', 'কোনো ডিভাইসের রেকর্ড নেই': 'No device records', 'অ্যাকাউন্ট মুছে ফেলবে?': 'Delete your account?', 'হ্যাঁ, নিশ্চিত — মুছে ফেলো': 'Yes, I am sure — delete it', 'থাক, ফিরে যাই': 'No, go back', 'তোমার অ্যাকাউন্ট মোছা হয়েছে': 'Your account has been deleted', 'সাপোর্ট ইনবক্স': 'Support inbox', 'সাহায্য দরকার?': 'Need help?', 'সমস্যা বা প্রশ্ন লিখে পাঠাও — অ্যাডমিন দেখে এখানেই উত্তর দেবে। ইমেইল: addabook.support@gmail.com': 'Write your problem or question — the admin will reply right here. Email: addabook.support@gmail.com', 'তোমার সমস্যা বা প্রশ্ন লেখো...': 'Write your problem or question...', 'পাঠাও': 'Send', 'আমার রিপোর্ট ও অনুরোধ': 'My reports and requests', 'পর্যালোচনায় আছে': 'Under review', 'ব্যবস্থা নেওয়া হয়েছে': 'Action taken', 'বন্ধ করা হয়েছে': 'Closed', 'একটি পোস্টে রিপোর্ট': 'Report on a post', 'একজন ব্যবহারকারীর বিরুদ্ধে রিপোর্ট': 'Report against a user', 'সাহায্যের অনুরোধ': 'Help request', 'অ্যাডমিন:': 'Admin:', 'এখনো কোনো রিপোর্ট করোনি': 'You have not made any reports yet', 'আগে সমস্যাটা লেখো': 'Write the problem first', 'উত্তর দাও': 'Reply', 'ব্যবস্থা হয়েছে': 'Mark actioned', 'রিপোর্টে উত্তর দাও': 'Reply to the report', 'ব্যবহারকারীর জন্য উত্তর লেখো...': 'Write a reply for the user...', 'উত্তর পাঠাও': 'Send reply', 'আগে উত্তর লেখো': 'Write the reply first', 'আমার উত্তর:': 'My reply:',
+  'নোটিফিকেশন বাছাই': 'Notification preferences', 'ইমেইল বদলাও': 'Change email', 'পেজ মুছো': 'Delete page', 'পেজ মুছে ফেলবে?': 'Delete this page?', 'হোম স্ক্রিনে অ্যাপ বসাও': 'Install the app on your home screen', 'পেজ সুবিধাটি আপাতত বন্ধ আছে': 'Pages are turned off for now', 'এই সুবিধাটি আপাতত বন্ধ আছে': 'This feature is turned off for now', 'সুবিধা চালু/বন্ধ': 'Feature switches', 'ঘোষণা ব্যানার': 'Announcement banner', 'সবাইকে নোটিফিকেশন': 'Broadcast notification', 'সাম্প্রতিক পোস্ট': 'Recent posts', 'সাপোর্ট অনুরোধ': 'Support requests', 'আজকের নতুন সদস্য': 'New members today', 'আজকের পোস্ট': 'Posts today', 'খোলা রিপোর্ট': 'Open reports', 'ইমেইল যাচাই হয়েছে ✓ স্বাগতম!': 'Email verified ✓ Welcome!', 'স্ক্রিনশট বা ছবি (চাইলে):': 'Screenshot or photo (optional):', 'সংযুক্ত ছবি': 'Attached photo', 'নতুন ইমেইলে যাচাই লিংক পাঠানো হয়েছে ✓': 'A verification link was sent to the new email ✓', 'যাচাই লিংক পাঠাও': 'Send verification link', 'বর্তমান ইমেইল:': 'Current email:', 'কোন ধরনের নোটিফিকেশন পেতে চাও ঠিক করো। সাপোর্টের উত্তর আর লগইন সতর্কতা নিরাপত্তার জন্য সবসময় আসবে।': 'Choose which notifications you want. Support replies and login alerts always arrive for your safety.', 'পাসওয়ার্ড ভুলে গেছ?': 'Forgot your password?', 'পাসওয়ার্ড রিসেট': 'Reset password', 'তোমার অ্যাকাউন্টের ইমেইলটা দাও — ওতে একটা যাচাই কোড পাঠাব।': 'Enter your account email — we will send a verification code to it.', 'কোড পাঠাও': 'Send code', 'ইমেইলটা দাও': 'Enter your email', 'নতুন পাসওয়ার্ড দাও': 'Set a new password', 'তোমার ইমেইলে যাচাই কোড পাঠানো হয়েছে (Spam ফোল্ডারও দেখো)। কোড আর নতুন পাসওয়ার্ড বসাও। মেইলের লিংকে ক্লিক করেও করা যাবে।': 'A verification code was sent to your email (check the Spam folder too). Enter the code and a new password. You can also use the link in the email.', 'নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)': 'New password (at least 6 characters)', 'পাসওয়ার্ড বদলাও': 'Change password', 'নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দাও': 'Give a new password of at least 6 characters', 'পাসওয়ার্ড বদলানো হয়েছে ✓': 'Password changed ✓', 'তোমার নতুন পাসওয়ার্ড বসাও।': 'Enter your new password.', 'হেল্প সেন্টার': 'Help centre', 'লগইন করা ডিভাইস': 'Logged-in devices', 'অ্যাকাউন্ট মুছে ফেলো': 'Delete account', 'আমার কার্যকলাপ': 'My activity', 'আমার সাম্প্রতিক মন্তব্য': 'My recent comments', 'আমার দেওয়া লাইক': 'My likes', 'এখনো কোনো মন্তব্য করোনি': 'You have not commented yet', 'এখনো কোনো লাইক দাওনি': 'You have not liked anything yet', 'এই ডিভাইস': 'This device', 'শেষ লগইন:': 'Last login:', 'কোনো ডিভাইসের রেকর্ড নেই': 'No device records', 'অ্যাকাউন্ট মুছে ফেলবে?': 'Delete your account?', 'হ্যাঁ, নিশ্চিত — মুছে ফেলো': 'Yes, I am sure — delete it', 'থাক, ফিরে যাই': 'No, go back', 'তোমার অ্যাকাউন্ট মোছা হয়েছে': 'Your account has been deleted', 'সাপোর্ট ইনবক্স': 'Support inbox', 'সাহায্য দরকার?': 'Need help?', 'সমস্যা বা প্রশ্ন লিখে পাঠাও — অ্যাডমিন দেখে এখানেই উত্তর দেবে। ইমেইল: addabook.support@gmail.com': 'Write your problem or question — the admin will reply right here. Email: addabook.support@gmail.com', 'তোমার সমস্যা বা প্রশ্ন লেখো...': 'Write your problem or question...', 'পাঠাও': 'Send', 'আমার রিপোর্ট ও অনুরোধ': 'My reports and requests', 'পর্যালোচনায় আছে': 'Under review', 'ব্যবস্থা নেওয়া হয়েছে': 'Action taken', 'বন্ধ করা হয়েছে': 'Closed', 'একটি পোস্টে রিপোর্ট': 'Report on a post', 'একজন ব্যবহারকারীর বিরুদ্ধে রিপোর্ট': 'Report against a user', 'সাহায্যের অনুরোধ': 'Help request', 'অ্যাডমিন:': 'Admin:', 'এখনো কোনো রিপোর্ট করোনি': 'You have not made any reports yet', 'আগে সমস্যাটা লেখো': 'Write the problem first', 'উত্তর দাও': 'Reply', 'ব্যবস্থা হয়েছে': 'Mark actioned', 'রিপোর্টে উত্তর দাও': 'Reply to the report', 'ব্যবহারকারীর জন্য উত্তর লেখো...': 'Write a reply for the user...', 'উত্তর পাঠাও': 'Send reply', 'আগে উত্তর লেখো': 'Write the reply first', 'আমার উত্তর:': 'My reply:',
   'অ্যাকাউন্ট তৈরি! ইমেইলে পাঠানো লিংকে চাপ দিয়ে নিশ্চিত করে তারপর লগ ইন করো।': 'Account created! Tap the link sent to your email to confirm, then log in.',
   'লগ ইন হয়নি — ইমেইল/পাসওয়ার্ড মিলিয়ে আবার চেষ্টা করো': 'Login failed — check your email/password and try again',
   'নাম, ইমেইল আর কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও': 'Enter your name, email and a password of at least 6 characters',
@@ -807,6 +830,7 @@ async function checkUsername(){
 async function doSignup(){
   const name = $('#authName').value.trim(), email = $('#authEmail').value.trim(), pass = $('#authPass').value;
   const err = $('#authErr');
+  if (!SYSTEM.signup_open) { err.textContent = 'নতুন অ্যাকাউন্ট খোলা আপাতত বন্ধ আছে'; return; }
   if (!name || !email || pass.length < 6) { err.textContent = 'নাম, ইমেইল আর কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও'; return; }
   if ($('#authPass2').value !== pass) { err.textContent = 'দুই ঘরের পাসওয়ার্ড মিলছে না — আবার দেখো'; return; }
   if (!$('#authTerms').checked) { err.textContent = 'আগে শর্তাবলীতে সম্মতির টিক দাও'; return; }
@@ -1134,7 +1158,7 @@ async function addAlbumPhoto(albumId, input){
   openAlbum(albumId);
 }
 async function renderPages(){
-  toast('পেজ সুবিধাটি আপাতত বন্ধ আছে'); renderFeed(); return; // Pages disabled by Limon's order 2026-11-30
+  if (!featOn('pages')) { toast('এই সুবিধাটি আপাতত বন্ধ আছে'); renderFeed(); return; }
   curView = 'pages'; renderShell();
   view().innerHTML = `<div class="view"><div style="padding:14px 16px 0;font-size:18px;font-weight:800">${ic('file', 19)} পেজ</div>
     <div style="padding:12px 12px 0"><button class="btn block" onclick="createPageSheet()">+ নতুন পেজ বানাও</button></div>
@@ -1154,7 +1178,7 @@ async function createPage(){
   closeSheet(); toast('পেজ তৈরি ✓'); renderPages();
 }
 async function renderPageDetail(pageId){
-  toast('পেজ সুবিধাটি আপাতত বন্ধ আছে'); renderFeed(); return; // Pages disabled 2026-11-30
+  if (!featOn('pages')) { toast('এই সুবিধাটি আপাতত বন্ধ আছে'); renderFeed(); return; }
   curView = 'pages'; renderShell();
   const { data: pg } = await sb.from('pages').select('*').eq('id', pageId).single();
   if (!pg) { renderPages(); return; }
@@ -1182,6 +1206,7 @@ async function togglePageFollow(pageId, following){
   renderPageDetail(pageId);
 }
 async function renderEvents(){
+  if (!featOn('events')) { toast('এই সুবিধাটি আপাতত বন্ধ আছে'); go('feed'); return; }
   curView = 'events'; renderShell();
   view().innerHTML = `<div class="view"><div style="padding:14px 16px 0;font-size:18px;font-weight:800">${ic('calendar', 19)} ইভেন্ট</div>
     <div style="padding:12px 12px 0"><button class="btn block" onclick="createEventSheet()">+ নতুন ইভেন্ট</button></div>
@@ -1218,6 +1243,7 @@ async function toggleRsvp(eventId, going){
 /* ---------- V2: SERVICE BOARD / MARKET / GOV ---------- */
 let serviceTab = 'blood';
 async function renderService(tab = 'blood'){
+  if (!featOn('service')) { toast('এই সুবিধাটি আপাতত বন্ধ আছে'); go('feed'); return; }
   curView = 'service'; serviceTab = tab; renderShell();
   view().innerHTML = `<div class="view"><div style="padding:14px 16px 0;font-size:18px;font-weight:800">${ic('hand', 19)} সেবা বোর্ড</div>
     <div class="seg"><button class="${tab === 'blood' ? 'on' : ''}" onclick="renderService('blood')">${ic('droplet', 15)} রক্ত</button><button class="${tab === 'lost' ? 'on' : ''}" onclick="renderService('lost')">${ic('search', 15)} হারানো-প্রাপ্তি</button><button class="${tab === 'jobs' ? 'on' : ''}" onclick="renderService('jobs')">${ic('briefcase', 15)} চাকরি</button></div>
@@ -1254,6 +1280,7 @@ async function serviceAdd(tab){
 }
 let marketCat = 'সব';
 async function renderMarket(cat = 'সব'){
+  if (!featOn('market')) { toast('এই সুবিধাটি আপাতত বন্ধ আছে'); go('feed'); return; }
   curView = 'market'; marketCat = cat; renderShell();
   const cats = ['সব', 'বিক্রি', 'ফ্রি', 'সেবা', 'অফার', 'বই বিনিময়'];
   view().innerHTML = `<div class="view"><div style="padding:14px 16px 0;font-size:18px;font-weight:800">${ic('bag', 19)} আড্ডা বাজার</div>
@@ -1284,6 +1311,7 @@ async function deleteListing(id){
   toast('মোছা হয়েছে'); renderMarket(marketCat);
 }
 function renderGov(){
+  if (!featOn('gov')) { toast('এই সুবিধাটি আপাতত বন্ধ আছে'); go('feed'); return; }
   curView = 'gov'; renderShell();
   const links = [
     ['landmark', 'জাতীয় পোর্টাল (সব সেবা এক জায়গায়)', 'https://bangladesh.gov.bd'],
@@ -1475,8 +1503,9 @@ function subscribePresence(){
 }
 async function boot(){
   if (recoveryMode) { renderSetPassword(); return; }
+  await loadSettings();
   const { data: { session } } = await sb.auth.getSession();
-  if (!session) { renderAuth(); return; }
+  if (!session) { if (SYSTEM.maintenance) { renderMaintenance(false); return; } renderAuth(); return; }
   let { data: profile } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
   if (!profile) {
     const md = session.user.user_metadata || {};
@@ -1513,6 +1542,7 @@ async function boot(){
     const ageMs = Date.now() - new Date(me.created_at).getTime();
     if (ageMs >= 0 && ageMs < 24 * 3600 * 1000 && localStorage.getItem('adda-welcomed-' + me.id) !== '1') justJoined = true;
   }
+  if (SYSTEM.maintenance && !(me && me.is_admin)) { renderMaintenance(true); return; }
   myEmail = session.user.email || '';
   if (confirmedLanding) setTimeout(() => toast('ইমেইল যাচাই হয়েছে ✓ স্বাগতম!'), 600);
   // Login devices: remember this browser; a login from a NEW device notifies the owner.
@@ -1560,6 +1590,15 @@ async function boot(){
     return;
   }
   go('feed');
+}
+function renderMaintenance(loggedIn){
+  $('#topbar').innerHTML = ''; $('#navbar').innerHTML = '';
+  view().innerHTML = `<div class="view"><div class="card" style="text-align:center;padding:34px 20px;margin-top:26px">
+    <div style="font-size:42px">🛠️</div>
+    <h3 style="margin:8px 0 6px">সাইট আপডেট হচ্ছে</h3>
+    <p style="color:var(--mut);font-size:14px;line-height:1.7">আড্ডাBook-এ এখন কিছু উন্নতির কাজ চলছে। একটু পরে আবার এসো — তোমার সবকিছু ঠিকঠাক আছে।</p>
+    ${loggedIn ? `<button class="btn" style="margin-top:12px" onclick="doLogout()">লগ আউট</button>` : `<button class="btn" style="margin-top:12px" onclick="renderAuth('login')">অ্যাডমিন লগইন</button>`}
+  </div></div>`;
 }
 /* ---------- WELCOME (new accounts) ---------- */
 const WELCOME_INTERESTS = ['ক্রিকেট','ফুটবল','গান','সিনেমা','বই পড়া','ভ্রমণ','রান্না','ফটোগ্রাফি','কবিতা','খেলাধুলা','প্রযুক্তি','পড়াশোনা'];
@@ -1639,7 +1678,7 @@ async function uploadImage(file){
 
 /* ---------- POSTS ---------- */
 async function fetchPosts(opts = {}){
-  let q = sb.from('posts').select('*').order('created_at', { ascending: false }).limit(120);
+  let q = sb.from('posts').select('*').order('feed_pinned', { ascending: false }).order('created_at', { ascending: false }).limit(120);
   if (opts.groupId) q = q.eq('group_id', opts.groupId);
   else if (!opts.authorId && !opts.tag && !opts.savedOnly) q = q.is('group_id', null);
   if (opts.authorId) q = q.eq('user_id', opts.authorId);
@@ -1799,7 +1838,9 @@ async function addVoiceComment(postId, ownerId, input){
   openComments(postId); refreshPost(postId);
 }
 async function addComment(postId, ownerId){
+  if (suspendedBlock()) return;
   const body = $('#cinput').value.trim(); if (!body) return;
+  if (hasBadWord(body)) { toast('এই লেখায় নিষিদ্ধ শব্দ আছে — বদলে আবার চেষ্টা করো'); return; }
   const { error } = await sb.from('comments').insert({ post_id: postId, user_id: me.id, body });
   if (error) { toast('মন্তব্য যায়নি'); return; }
   if (ownerId) notify(ownerId, 'comment', postId);
@@ -1922,7 +1963,9 @@ async function makeCollage(files){
   return new Promise(res => cv.toBlob(b => res(new File([b], 'collage.jpg', { type: 'image/jpeg' })), 'image/jpeg', 0.88));
 }
 async function submitPost(groupId, pageId){
+  if (suspendedBlock()) return;
   const body = $('#postBody').value.trim();
+  if (hasBadWord(body)) { toast('এই লেখায় নিষিদ্ধ শব্দ আছে — বদলে আবার চেষ্টা করো'); return; }
   const opts = [...document.querySelectorAll('.poll-opt')].map(i => i.value.trim()).filter(Boolean);
   const file = $('#postImg').files[0];
   const vidFile = $('#postVid').files[0];
@@ -2051,18 +2094,19 @@ async function renderFeed(tagFilter = null){
     <button class="composer" onclick="openComposer()">${avatar(me, 38, 15)}<span class="fake">মনে কী চলছে?</span><span style="color:var(--acc);display:flex">${ic('img', 20)}</span></button>
     <div style="display:flex;gap:8px;padding:12px 12px 0">
       <button class="btn ghost sm" style="flex:1" onclick="go('groups')">${ic('users', 15)} গ্রুপ</button>
-      ${localStorage.getItem('adda-kid') === '1' ? '' : `<button class="btn ghost sm" style="flex:1" onclick="go('dating')">${ic('heart', 15)} মনের মানুষ</button>`}
+      ${localStorage.getItem('adda-kid') === '1' || !featOn('dating') ? '' : `<button class="btn ghost sm" style="flex:1" onclick="go('dating')">${ic('heart', 15)} মনের মানুষ</button>`}
     </div>
     <div style="display:flex;gap:8px;padding:8px 12px 0">
-      <button class="btn ghost sm" style="flex:1" onclick="go('market')">${ic('bag', 15)} বাজার</button>
-      <button class="btn ghost sm" style="flex:1" onclick="go('service')">${ic('hand', 15)} সেবা বোর্ড</button>
-      <button class="btn ghost sm" style="flex:1" onclick="go('events')">${ic('calendar', 15)} ইভেন্ট</button>
+      ${featOn('market') ? `<button class="btn ghost sm" style="flex:1" onclick="go('market')">${ic('bag', 15)} বাজার</button>` : ''}
+      ${featOn('service') ? `<button class="btn ghost sm" style="flex:1" onclick="go('service')">${ic('hand', 15)} সেবা বোর্ড</button>` : ''}
+      ${featOn('events') ? `<button class="btn ghost sm" style="flex:1" onclick="go('events')">${ic('calendar', 15)} ইভেন্ট</button>` : ''}
+      ${featOn('pages') ? `<button class="btn ghost sm" style="flex:1" onclick="go('pages')">${ic('file', 15)} পেজ</button>` : ''}
     </div>
     ${tagFilter ? `<div style="padding:12px 16px 0;font-size:14px">ট্যাগ: <b>#${esc(tagFilter)}</b> <a href="#" onclick="renderFeed();return false">${ic('x', 13)} সব দেখো</a></div>` : ''}
     <div id="feedBanners" style="padding:12px 12px 0"></div>
     <div id="feedList"><div class="empty">লোড হচ্ছে...</div></div></div>`;
   renderStoriesRow();
-  specialBanners().then(b => { const el = document.getElementById('feedBanners'); if (el) el.innerHTML = b; });
+  specialBanners().then(b => { const el = document.getElementById('feedBanners'); if (el) el.innerHTML = (ANNOUNCEMENT.on && ANNOUNCEMENT.text ? `<div class="card" style="background:linear-gradient(120deg,#eef2ff,#fae8ff)"><b>${ic('bell', 15)} ঘোষণা</b><div style="font-size:14px;margin-top:3px">${esc(ANNOUNCEMENT.text)}</div></div>` : '') + b; });
   let posts = await fetchPosts(tagFilter ? { tag: tagFilter } : {});
   posts.sort((a, b) => feedScore(b) - feedScore(a));
   const fl = document.getElementById('feedList');
@@ -2174,13 +2218,13 @@ function doSearch(q){
 }
 
 /* ---------- NOTIFICATIONS ---------- */
-const NOTIF_TEXT = { like: 'তোমার পোস্টে লাইক দিয়েছে', comment: 'তোমার পোস্টে মন্তব্য করেছে', friend_request: 'তোমাকে বন্ধুর অনুরোধ পাঠিয়েছে', friend_accept: 'তোমার বন্ধুর অনুরোধ গ্রহণ করেছে', follow: 'তোমাকে ফলো করেছে', gift: 'তোমাকে ১০০ টোকেন উপহার পাঠিয়েছে', match: 'তোমার সাথে ম্যাচ হয়েছে 💘', message: 'তোমাকে মেসেজ পাঠিয়েছে', anon: '🙈 তোমার কাছে একটা বেনামি প্রশ্ন এসেছে', family: 'তোমাকে পরিবারের সদস্য হিসেবে যোগ করতে চায়', support: 'তোমার রিপোর্টে সাড়া দিয়েছে — সাপোর্ট ইনবক্স দেখো', login_alert: 'নতুন ডিভাইস থেকে তোমার অ্যাকাউন্টে লগইন হয়েছে — তুমি না হলে এখনই পাসওয়ার্ড বদলাও' };
+const NOTIF_TEXT = { like: 'তোমার পোস্টে লাইক দিয়েছে', comment: 'তোমার পোস্টে মন্তব্য করেছে', friend_request: 'তোমাকে বন্ধুর অনুরোধ পাঠিয়েছে', friend_accept: 'তোমার বন্ধুর অনুরোধ গ্রহণ করেছে', follow: 'তোমাকে ফলো করেছে', gift: 'তোমাকে ১০০ টোকেন উপহার পাঠিয়েছে', match: 'তোমার সাথে ম্যাচ হয়েছে 💘', message: 'তোমাকে মেসেজ পাঠিয়েছে', anon: '🙈 তোমার কাছে একটা বেনামি প্রশ্ন এসেছে', family: 'তোমাকে পরিবারের সদস্য হিসেবে যোগ করতে চায়', support: 'তোমার রিপোর্টে সাড়া দিয়েছে — সাপোর্ট ইনবক্স দেখো', announcement: 'একটা ঘোষণা পাঠিয়েছে', login_alert: 'নতুন ডিভাইস থেকে তোমার অ্যাকাউন্টে লগইন হয়েছে — তুমি না হলে এখনই পাসওয়ার্ড বদলাও' };
 async function renderNotifs(){
   curView = 'notifs'; renderShell();
   view().innerHTML = `<div class="view"><div style="padding:14px 16px;font-size:18px;font-weight:800">নোটিফিকেশন</div><div id="notifList"><div class="empty">লোড হচ্ছে...</div></div></div>`;
   const { data } = await sb.from('notifications').select('*').eq('user_id', me.id).order('created_at', { ascending: false }).limit(40);
   await cacheProfiles((data || []).map(n => n.actor_id));
-  $('#notifList').innerHTML = (data || []).length ? data.map(n => { const a = prof(n.actor_id); return `<div class="notif ${n.is_read ? '' : 'is-unread'}">${avatar(a, 42, 16)}<div><p><b>${esc(a.name)}</b> ${NOTIF_TEXT[n.type] || 'নতুন আপডেট'}</p><small>${timeAgo(n.created_at)}</small></div></div>`; }).join('') : '<div class="empty">কোনো নোটিফিকেশন নেই</div>';
+  $('#notifList').innerHTML = (data || []).length ? data.map(n => { const a = prof(n.actor_id); return `<div class="notif ${n.is_read ? '' : 'is-unread'}">${avatar(a, 42, 16)}<div><p><b>${esc(a.name)}</b> ${n.body ? esc(n.body) : (NOTIF_TEXT[n.type] || 'নতুন আপডেট')}</p><small>${timeAgo(n.created_at)}</small></div></div>`; }).join('') : '<div class="empty">কোনো নোটিফিকেশন নেই</div>';
   await sb.from('notifications').update({ is_read: true }).eq('user_id', me.id).eq('is_read', false);
   unreadNotifs = 0; renderShell();
 }
@@ -2469,6 +2513,7 @@ async function renderSaved(){
 /* ---------- GROUPS ---------- */
 const GCATS = [['#4F46E5','grad'],['#059669','ball'],['#DB2777','music'],['#D97706','utensils'],['#0891B2','code'],['#7C3AED','book']];
 async function renderGroups(){
+  if (!featOn('groups')) { toast('এই সুবিধাটি আপাতত বন্ধ আছে'); go('feed'); return; }
   curView = 'groups'; renderShell();
   view().innerHTML = `<div class="view"><div style="padding:14px 16px 0;font-size:18px;font-weight:800">গ্রুপ</div>
     <div style="padding:12px 12px 0"><button class="btn block" onclick="createGroupSheet()">+ নতুন গ্রুপ বানাও</button></div>
@@ -3409,6 +3454,7 @@ async function sendVoiceMsg(convId, input){
   if (error) toast('যায়নি'); else notifyChat(convId);
 }
 async function sendMsg(convId){
+  if (suspendedBlock()) return;
   const inp = $('#msgInput'); const body = inp.value.trim(); if (!body) return;
   inp.value = '';
   const row = { conversation_id: convId, sender_id: me.id, body };
@@ -3619,37 +3665,215 @@ async function doChangeEmail(){
   closeSheet();
   toast('নতুন ইমেইলে যাচাই লিংক পাঠানো হয়েছে ✓');
 }
+let adminUsersCache = [];
+let adminReportsCache = [];
+function adminReportRow(x){
+  const rp = prof(x.reporter);
+  return `<div style="padding:9px 0;border-bottom:1px solid var(--line2)">
+    <div style="font-size:13.5px"><b>${esc(rp.name)}</b> <span style="color:var(--mut)">· ${timeAgo(x.created_at)}</span></div>
+    <div style="font-size:13px;color:var(--mut);margin:2px 0 5px">${x.target_type === 'post' ? 'একটি পোস্টে রিপোর্ট' : x.target_type === 'user' ? 'একজন ব্যবহারকারীর বিরুদ্ধে রিপোর্ট' : 'সাহায্যের অনুরোধ'}${x.reason ? ' — ' + esc(x.reason) : ''}</div>
+    <div style="margin-bottom:7px"><span class="pill" style="color:${{ open: 'var(--acc)', actioned: 'var(--ok)', dismissed: 'var(--mut)' }[x.status] || 'var(--acc)'}">${{ open: 'পর্যালোচনায় আছে', actioned: 'ব্যবস্থা নেওয়া হয়েছে', dismissed: 'বন্ধ করা হয়েছে' }[x.status] || 'পর্যালোচনায় আছে'}</span></div>
+    ${x.image_url ? `<a href="${esc(x.image_url)}" target="_blank" rel="noopener"><img src="${esc(x.image_url)}" alt="সংযুক্ত ছবি" style="max-width:160px;border-radius:9px;margin:0 0 7px"></a>` : ''}
+    ${x.admin_reply ? `<div style="font-size:13px;margin:0 0 7px;background:var(--line2);border-radius:9px;padding:8px 10px"><b>আমার উত্তর:</b> ${esc(x.admin_reply)}</div>` : ''}
+    <div style="display:flex;gap:7px;flex-wrap:wrap">
+      ${x.target_type === 'post' ? `<button class="btn ghost sm" onclick="viewPost('${x.target_id}')">পোস্টটি দেখো</button><button class="btn sm" style="background:var(--danger)" onclick="adminDeletePost('${x.id}','${x.target_id}')">পোস্ট মুছো</button>` : x.target_type === 'user' ? `<button class="btn ghost sm" onclick="goProfile('${x.target_id}')">প্রোফাইল দেখো</button>` : ''}
+      <button class="btn ghost sm" onclick="adminReplySheet('${x.id}','${x.reporter}')">উত্তর দাও</button>
+      ${x.status !== 'actioned' ? `<button class="btn ghost sm" onclick="adminResolve('${x.id}','actioned','${x.reporter}')">ব্যবস্থা হয়েছে</button>` : ''}
+      ${x.status !== 'dismissed' ? `<button class="btn ghost sm" onclick="adminResolve('${x.id}','dismissed','${x.reporter}')">রিপোর্ট বাতিল</button>` : ''}
+    </div></div>`;
+}
+function adminUserRow(x){
+  return userRow(x, `<span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span style="display:inline-flex;align-items:center;gap:3px;font-size:12.5px;color:var(--mut)">${ic('wallet', 13)}<b style="color:var(--ink)">${bn(x.tokens || 0)}</b></span><button class="btn ghost sm" onclick="goProfile('${x.id}')">প্রোফাইল</button><button class="btn ghost sm" onclick="adminTokens('${x.id}')">কয়েন</button><button class="btn ghost sm" onclick="adminMsgSheet('${x.id}')">বার্তা</button><button class="btn ${x.verified ? '' : 'ghost'} sm" onclick="adminToggle('${x.id}','verified',${!!x.verified})">${x.verified ? 'ভেরিফাইড' : 'ভেরিফাই করো'}</button><button class="btn ${x.badge ? '' : 'ghost'} sm" onclick="adminToggle('${x.id}','badge',${!!x.badge})">${x.badge ? 'ব্যাজ সরাও' : 'ব্যাজ দাও'}</button>${x.id !== me.id ? `<button class="btn ${x.is_admin ? '' : 'ghost'} sm" onclick="adminToggle('${x.id}','is_admin',${!!x.is_admin})">${x.is_admin ? 'অ্যাডমিন ✓' : 'অ্যাডমিন বানাও'}</button>` : ''}${x.id !== me.id ? `<button class="btn ${x.suspended ? '' : 'ghost'} sm" onclick="adminToggle('${x.id}','suspended',${!!x.suspended})">${x.suspended ? 'স্থগিত আছে' : 'স্থগিত করো'}</button>` : ''}</span>`);
+}
+function adminFilterUsers(q){
+  q = (q || '').trim().toLowerCase();
+  const el = document.getElementById('admUserList'); if (!el) return;
+  const list = adminUsersCache.filter(x => !q || (x.name || '').toLowerCase().includes(q) || (x.username || '').toLowerCase().includes(q));
+  el.innerHTML = list.length ? list.map(x => adminUserRow(x)).join('') : '<div class="empty">কাউকে পাওয়া যায়নি</div>';
+}
+async function adminToggleFeature(k){
+  FEATURES[k] = !featOn(k);
+  const { error } = await sb.from('app_settings').upsert({ key: 'features', value: FEATURES });
+  if (error) { FEATURES[k] = !featOn(k); toast('করা যায়নি'); return; }
+  toast('হয়ে গেছে ✓'); renderAdmin();
+}
+async function adminSaveAnnouncement(){
+  const text = (($('#admAnnText') || {}).value || '').trim();
+  ANNOUNCEMENT = { text, on: !!ANNOUNCEMENT.on && !!text };
+  const { error } = await sb.from('app_settings').upsert({ key: 'announcement', value: ANNOUNCEMENT });
+  if (error) { toast('করা যায়নি'); return; }
+  toast('ঘোষণা সংরক্ষণ হয়েছে ✓'); renderAdmin();
+}
+async function adminToggleAnnouncement(){
+  if (!ANNOUNCEMENT.on && !ANNOUNCEMENT.text) { toast('আগে ঘোষণার লেখা লিখে সংরক্ষণ করো'); return; }
+  ANNOUNCEMENT.on = !ANNOUNCEMENT.on;
+  const { error } = await sb.from('app_settings').upsert({ key: 'announcement', value: ANNOUNCEMENT });
+  if (error) { ANNOUNCEMENT.on = !ANNOUNCEMENT.on; toast('করা যায়নি'); return; }
+  toast('হয়ে গেছে ✓'); renderAdmin();
+}
+async function adminBroadcast(){
+  const text = (($('#admBcast') || {}).value || '').trim();
+  if (!text) { toast('আগে বার্তা লেখো'); return; }
+  const { data: ids, error } = await sb.from('profiles').select('id').limit(1000);
+  if (error || !ids) { toast('করা যায়নি'); return; }
+  const rows = ids.filter(u => u.id !== me.id).map(u => ({ user_id: u.id, actor_id: me.id, type: 'announcement', body: text }));
+  let ok = 0;
+  for (let i = 0; i < rows.length; i += 100) { const r = await sb.from('notifications').insert(rows.slice(i, i + 100)); if (!r.error) ok += Math.min(100, rows.length - i); }
+  if (ok) { const t = $('#admBcast'); if (t) t.value = ''; toast('পাঠানো হয়েছে ✓ (' + bn(ok) + ' জন)'); }
+  else toast('করা যায়নি');
+}
+async function adminDeletePostDirect(postId){
+  const { error } = await sb.from('posts').delete().eq('id', postId);
+  if (error) { toast('মোছা যায়নি'); return; }
+  toast('পোস্ট মোছা হয়েছে'); renderAdmin();
+}
+async function adminSaveEconomy(){
+  const get = k => { const v = Math.floor(Math.abs(Number((($('#admEco_' + k) || {}).value || 0)))); return isNaN(v) ? ECONOMY[k] : Math.min(v, 10000); };
+  ECONOMY = { login: get('login'), post: get('post'), comment: get('comment'), invite: get('invite'), quiz: get('quiz') };
+  const { error } = await sb.from('app_settings').upsert({ key: 'economy', value: ECONOMY });
+  if (error) { toast('করা যায়নি'); return; }
+  toast('সংরক্ষণ হয়েছে ✓');
+}
+async function adminToggleSystem(k){
+  SYSTEM[k] = !SYSTEM[k];
+  const { error } = await sb.from('app_settings').upsert({ key: 'system', value: SYSTEM });
+  if (error) { SYSTEM[k] = !SYSTEM[k]; toast('করা যায়নি'); return; }
+  toast('হয়ে গেছে ✓'); renderAdmin();
+}
+async function adminSaveBadwords(){
+  BADWORDS = ((($('#admBadWords') || {}).value || '')).split(/[\n,]/).map(x => x.trim()).filter(Boolean);
+  const { error } = await sb.from('app_settings').upsert({ key: 'badwords', value: { words: BADWORDS } });
+  if (error) { toast('করা যায়নি'); return; }
+  toast('সংরক্ষণ হয়েছে ✓');
+}
+function adminMsgSheet(uid){
+  const u = profilesCache[uid]; if (!u) return;
+  sheet(`<h3>${esc(u.name)}-কে বার্তা</h3><textarea class="field" id="admMsgText" rows="3" placeholder="বার্তা লেখো — নোটিফিকেশন হিসেবে যাবে"></textarea><button class="btn block" onclick="adminSendMsg('${uid}')">পাঠাও</button>`);
+}
+async function adminSendMsg(uid){
+  const text = ((($('#admMsgText') || {}).value || '')).trim();
+  if (!text) { toast('আগে বার্তা লেখো'); return; }
+  const { error } = await sb.from('notifications').insert({ user_id: uid, actor_id: me.id, type: 'announcement', body: text });
+  if (error) { toast('করা যায়নি'); return; }
+  closeSheet(); toast('পাঠানো হয়েছে ✓');
+}
+async function adminDeleteComment(id){ const { error } = await sb.from('comments').delete().eq('id', id); if (error) { toast('মোছা যায়নি'); return; } toast('মন্তব্য মোছা হয়েছে'); renderAdmin(); }
+async function adminDeleteGroup(id){ const { error } = await sb.from('groups').delete().eq('id', id); if (error) { toast('মোছা যায়নি'); return; } toast('গ্রুপ মোছা হয়েছে'); renderAdmin(); }
+async function adminDeleteStory(id){ const { error } = await sb.from('stories').delete().eq('id', id); if (error) { toast('মোছা যায়নি'); return; } toast('স্টোরি মোছা হয়েছে'); renderAdmin(); }
+async function adminDeleteListing(id){ const { error } = await sb.from('listings').delete().eq('id', id); if (error) { toast('মোছা যায়নি'); return; } toast('বিজ্ঞাপন মোছা হয়েছে'); renderAdmin(); }
+async function adminTogglePin(id, cur){ const { error } = await sb.from('posts').update({ feed_pinned: !cur }).eq('id', id); if (error) { toast('করা যায়নি'); return; } toast('হয়ে গেছে ✓'); renderAdmin(); }
+function adminCsv(kind){
+  let rows, name;
+  if (kind === 'users') { rows = [['name', 'username', 'tokens', 'joined'], ...adminUsersCache.map(x => [x.name || '', x.username || '', x.tokens || 0, x.created_at || ''])]; name = 'addabook-users.csv'; }
+  else { rows = [['type', 'status', 'reason', 'created_at'], ...adminReportsCache.map(x => [x.target_type || '', x.status || '', String(x.reason || '').replace(/,/g, ' '), x.created_at || ''])]; name = 'addabook-reports.csv'; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
 async function renderAdmin(){
   if (!me.is_admin) { go('feed'); return; }
   curView = 'admin'; renderShell();
   view().innerHTML = `<div class="view"><div style="padding:14px 16px 0;font-size:18px;font-weight:800">${ic('shield', 19)} অ্যাডমিন ড্যাশবোর্ড</div><div class="empty">লোড হচ্ছে...</div></div>`;
-  const [u, p, r] = await Promise.all([
-    sb.from('profiles').select('id', { count: 'exact', head: true }),
-    sb.from('posts').select('id', { count: 'exact', head: true }),
-    sb.from('reports').select('id', { count: 'exact', head: true })
+  const dayStart = new Date(); dayStart.setHours(0, 0, 0, 0);
+  const weekStart = new Date(Date.now() - 6 * 864e5); weekStart.setHours(0, 0, 0, 0);
+  const cnt = (t, f) => { let q = sb.from(t).select('id', { count: 'exact', head: true }); if (f) q = f(q); return q; };
+  const [u, p, cm, gr, ms, ro, nu, np, reps, users, posts, wkU, wkP, txns, topT, cmts, grps, gmemb, strs, lsts] = await Promise.all([
+    cnt('profiles'), cnt('posts'), cnt('comments'), cnt('groups'), cnt('messages'),
+    cnt('reports', q => q.eq('status', 'open')),
+    cnt('profiles', q => q.gte('created_at', dayStart.toISOString())),
+    cnt('posts', q => q.gte('created_at', dayStart.toISOString())),
+    sb.from('reports').select('*').order('created_at', { ascending: false }).limit(50),
+    sb.from('profiles').select('*').order('created_at', { ascending: false }).limit(30),
+    sb.from('posts').select('*').order('created_at', { ascending: false }).limit(10),
+    sb.from('profiles').select('created_at').gte('created_at', weekStart.toISOString()).limit(1000),
+    sb.from('posts').select('created_at').gte('created_at', weekStart.toISOString()).limit(1000),
+    sb.from('token_txns').select('amount').gte('created_at', dayStart.toISOString()).limit(1000),
+    sb.from('profiles').select('name,tokens').order('tokens', { ascending: false }).limit(5),
+    sb.from('comments').select('*').order('created_at', { ascending: false }).limit(10),
+    sb.from('groups').select('*').order('created_at', { ascending: false }).limit(20),
+    sb.from('group_members').select('group_id').limit(1000),
+    sb.from('stories').select('*').order('created_at', { ascending: false }).limit(10),
+    sb.from('listings').select('*').order('created_at', { ascending: false }).limit(10)
   ]);
-  const { data: reps } = await sb.from('reports').select('*').order('created_at', { ascending: false }).limit(50);
-  await cacheProfiles((reps || []).map(x => x.reporter));
-  const { data: users } = await sb.from('profiles').select('*').order('created_at', { ascending: false }).limit(30);
-  (users || []).forEach(x => { profilesCache[x.id] = x; });
+  const repList = reps.data || [];
+  await cacheProfiles([...repList.map(x => x.reporter), ...(posts.data || []).map(x => x.user_id), ...(cmts.data || []).map(x => x.user_id), ...(strs.data || []).map(x => x.user_id), ...(lsts.data || []).map(x => x.user_id)]);
+  (users.data || []).forEach(x => { profilesCache[x.id] = x; });
+  adminUsersCache = users.data || [];
+  adminReportsCache = repList;
+  const t0 = performance.now(); await sb.from('app_settings').select('key').limit(1); const pingMs = Math.round(performance.now() - t0);
+  const dayKey = d => d.toISOString().slice(0, 10);
+  const uByDay = {}, pByDay = {};
+  (wkU.data || []).forEach(r => { const k = dayKey(new Date(r.created_at)); uByDay[k] = (uByDay[k] || 0) + 1; });
+  (wkP.data || []).forEach(r => { const k = dayKey(new Date(r.created_at)); pByDay[k] = (pByDay[k] || 0) + 1; });
+  const days7 = [...Array(7)].map((_, i) => new Date(Date.now() - (6 - i) * 864e5));
+  const maxV = Math.max(1, ...days7.map(d => Math.max(uByDay[dayKey(d)] || 0, pByDay[dayKey(d)] || 0)));
+  const chartHtml = days7.map(d => { const k = dayKey(d); const uv = uByDay[k] || 0, pv = pByDay[k] || 0; return `<div style="flex:1;text-align:center"><div style="display:flex;gap:3px;align-items:flex-end;justify-content:center;height:64px"><div style="width:11px;border-radius:3px 3px 0 0;background:#6366f1;height:${Math.max(4, uv / maxV * 60)}px"></div><div style="width:11px;border-radius:3px 3px 0 0;background:#a855f7;height:${Math.max(4, pv / maxV * 60)}px"></div></div><small style="color:var(--mut);font-size:10.5px">${bn(d.getDate())}<br>+${bn(uv)} · ${bn(pv)}</small></div>`; }).join('');
+  const todayTokens = (txns.data || []).filter(t => (t.amount || 0) > 0).reduce((a, t) => a + t.amount, 0);
+  const gCount = {}; (gmemb.data || []).forEach(r => { gCount[r.group_id] = (gCount[r.group_id] || 0) + 1; });
+  const supportReps = repList.filter(x => x.target_type === 'support');
+  const otherReps = repList.filter(x => x.target_type !== 'support');
+  const sw = (on, fn) => `<button onclick="${fn}" style="width:50px;height:28px;border-radius:99px;border:none;cursor:pointer;background:${on ? 'var(--acc)' : 'var(--line)'};position:relative;flex:none"><span style="position:absolute;top:3px;${on ? 'right:3px' : 'left:3px'};width:22px;height:22px;border-radius:50%;background:#fff"></span></button>`;
+  const frow = (label, on, fn) => `<div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line2)"><span style="font-size:14.5px">${label}</span>${sw(on, fn)}</div>`;
+  const tile = (num, label) => `<div class="card" style="margin:0;text-align:center;padding:13px 4px"><div style="font-size:19px;font-weight:800">${bn(num || 0)}</div><small style="color:var(--mut)">${label}</small></div>`;
   view().innerHTML = `<div class="view">
-    <div style="padding:14px 16px 0;font-size:18px;font-weight:800">${ic('shield', 19)} অ্যাডমিন ড্যাশবোর্ড</div>
-    <div class="stats" style="margin-top:12px"><div><b>${bn(u.count || 0)}</b><small>মোট ব্যবহারকারী</small></div><div><b>${bn(p.count || 0)}</b><small>মোট পোস্ট</small></div><div><b>${bn(r.count || 0)}</b><small>রিপোর্ট</small></div></div>
-    <div class="seclabel">রিপোর্টসমূহ</div>
-    <div class="card" style="padding:6px 15px">${(reps || []).length ? reps.map(x => { const rp = prof(x.reporter); return `<div style="padding:9px 0;border-bottom:1px solid var(--line2)">
-      <div style="font-size:13.5px"><b>${esc(rp.name)}</b> <span style="color:var(--mut)">· ${timeAgo(x.created_at)}</span></div>
-      <div style="font-size:13px;color:var(--mut);margin:2px 0 5px">${x.target_type === 'post' ? 'একটি পোস্টে রিপোর্ট' : x.target_type === 'user' ? 'একজন ব্যবহারকারীর বিরুদ্ধে রিপোর্ট' : 'সাহায্যের অনুরোধ'}${x.reason ? ' — ' + esc(x.reason) : ''}</div>
-      <div style="margin-bottom:7px"><span class="pill" style="color:${{ open: 'var(--acc)', actioned: 'var(--ok)', dismissed: 'var(--mut)' }[x.status] || 'var(--acc)'}">${{ open: 'পর্যালোচনায় আছে', actioned: 'ব্যবস্থা নেওয়া হয়েছে', dismissed: 'বন্ধ করা হয়েছে' }[x.status] || 'পর্যালোচনায় আছে'}</span></div>
-      ${x.image_url ? `<a href="${esc(x.image_url)}" target="_blank" rel="noopener"><img src="${esc(x.image_url)}" alt="সংযুক্ত ছবি" style="max-width:160px;border-radius:9px;margin:0 0 7px"></a>` : ''}
-      ${x.admin_reply ? `<div style="font-size:13px;margin:0 0 7px;background:var(--line2);border-radius:9px;padding:8px 10px"><b>আমার উত্তর:</b> ${esc(x.admin_reply)}</div>` : ''}
-      <div style="display:flex;gap:7px;flex-wrap:wrap">
-        ${x.target_type === 'post' ? `<button class="btn ghost sm" onclick="viewPost('${x.target_id}')">পোস্টটি দেখো</button><button class="btn sm" style="background:var(--danger)" onclick="adminDeletePost('${x.id}','${x.target_id}')">পোস্ট মুছো</button>` : x.target_type === 'user' ? `<button class="btn ghost sm" onclick="goProfile('${x.target_id}')">প্রোফাইল দেখো</button>` : ''}
-        <button class="btn ghost sm" onclick="adminReplySheet('${x.id}','${x.reporter}')">উত্তর দাও</button>
-        ${x.status !== 'actioned' ? `<button class="btn ghost sm" onclick="adminResolve('${x.id}','actioned','${x.reporter}')">ব্যবস্থা হয়েছে</button>` : ''}
-        ${x.status !== 'dismissed' ? `<button class="btn ghost sm" onclick="adminResolve('${x.id}','dismissed','${x.reporter}')">রিপোর্ট বাতিল</button>` : ''}
-      </div></div>`; }).join('') : '<div class="empty">কোনো রিপোর্ট নেই</div>'}</div>
+    <div class="card" style="background:linear-gradient(120deg,#6366f1,#a855f7);color:#fff;border:none;margin:12px 12px 0">
+      <div style="display:flex;gap:12px;align-items:center;padding:4px 2px">${ic('shield', 34)}<div><div style="font-size:19px;font-weight:800">অ্যাডমিন ড্যাশবোর্ড</div><small style="opacity:.88">${esc(me.name)} · সব নিয়ন্ত্রণ এক জায়গায়</small></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:12px 12px 0">
+      ${tile(u.count, 'মোট ব্যবহারকারী')}${tile(p.count, 'মোট পোস্ট')}${tile(cm.count, 'মোট মন্তব্য')}
+      ${tile(gr.count, 'মোট গ্রুপ')}${tile(ms.count, 'মোট মেসেজ')}${tile(ro.count, 'খোলা রিপোর্ট')}
+      ${tile(nu.count, 'আজকের নতুন সদস্য')}${tile(np.count, 'আজকের পোস্ট')}
+    </div>
+    <div class="seclabel">শেষ ৭ দিন (নতুন সদস্য · পোস্ট)</div>
+    <div class="card" style="padding:12px 10px 6px"><div style="display:flex;gap:4px">${chartHtml}</div></div>
+    <div class="seclabel">টোকেন হিসাব</div>
+    <div class="card" style="padding:12px 15px">
+      <div style="font-size:14.5px">আজ দেওয়া মোট টোকেন: <b>${bn(todayTokens)}</b></div>
+      <div style="margin-top:8px;font-size:13.5px;color:var(--mut)">সবচেয়ে বেশি টোকেন যাদের:</div>
+      ${(topT.data || []).map(x => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line2);font-size:14px"><span>${esc(x.name)}</span><b>${bn(x.tokens || 0)}</b></div>`).join('')}
+    </div>
+    <div class="seclabel">সিস্টেম অবস্থা</div>
+    <div class="card" style="padding:12px 15px;font-size:14.5px">সংস্করণ: <b>?v=36</b> · সার্ভার: <b style="color:var(--ok)">ঠিক আছে</b> <span style="color:var(--mut)">(${bn(pingMs)} মিলিসেকেন্ড)</span></div>
+    <div class="seclabel">সুবিধা চালু/বন্ধ</div>
+    <div class="card" style="padding:6px 15px">${Object.keys(FEATURE_LABELS).map(k => frow(FEATURE_LABELS[k], featOn(k), `adminToggleFeature('${k}')`)).join('')}${frow('রক্ষণাবেক্ষণ মোড', !!SYSTEM.maintenance, 'adminToggleSystem(\'maintenance\')')}${frow('নতুন সাইনআপ চালু', SYSTEM.signup_open !== false, 'adminToggleSystem(\'signup_open\')')}</div>
+    <div class="seclabel">নিষিদ্ধ শব্দ</div>
+    <div class="card" style="padding:12px 15px">
+      <textarea class="field" id="admBadWords" rows="3" placeholder="প্রতিটা লাইনে একটা করে শব্দ — এই শব্দ থাকলে পোস্ট/মন্তব্য যাবে না">${esc(BADWORDS.join('\n'))}</textarea>
+      <button class="btn block" onclick="adminSaveBadwords()">সংরক্ষণ করো</button>
+    </div>
+    <div class="seclabel">বোনাসের পরিমাণ (টোকেন)</div>
+    <div class="card" style="padding:12px 15px">
+      ${[['login', 'দৈনিক লগইন'], ['post', 'পোস্ট করলে'], ['comment', 'মন্তব্য করলে'], ['invite', 'বন্ধু আমন্ত্রণে'], ['quiz', 'কুইজে']].map(([k, label]) => `<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line2)"><span style="font-size:14.5px">${label}</span><input class="field" id="admEco_${k}" type="number" min="0" max="10000" value="${ECONOMY[k]}" style="width:96px;margin:0;text-align:center"></div>`).join('')}
+      <button class="btn block" style="margin-top:10px" onclick="adminSaveEconomy()">সংরক্ষণ করো</button>
+      <p style="font-size:12px;color:var(--mut);margin-top:8px">স্বাগত বোনাস ১০০ টোকেন সার্ভারে বসানো — ওটা এখান থেকে বদলানো যায় না।</p>
+    </div>
+    <div class="seclabel">ঘোষণা ব্যানার</div>
+    <div class="card" style="padding:12px 15px">
+      <textarea class="field" id="admAnnText" rows="2" placeholder="ঘোষণার লেখা — সবার ফিডের উপরে দেখাবে">${esc(ANNOUNCEMENT.text || '')}</textarea>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0 10px"><span style="font-size:14.5px">ব্যানার চালু</span>${sw(!!ANNOUNCEMENT.on, 'adminToggleAnnouncement()')}</div>
+      <button class="btn block" onclick="adminSaveAnnouncement()">ঘোষণা সংরক্ষণ করো</button>
+    </div>
+    <div class="seclabel">সবাইকে নোটিফিকেশন</div>
+    <div class="card" style="padding:12px 15px">
+      <textarea class="field" id="admBcast" rows="2" placeholder="সব ব্যবহারকারীর কাছে পাঠানোর বার্তা লেখো"></textarea>
+      <button class="btn block" onclick="adminBroadcast()">সবাইকে পাঠাও</button>
+    </div>
     <div class="seclabel">ব্যবহারকারী</div>
-    <div class="card" style="padding:6px 15px">${(users || []).map(x => userRow(x, `<span style="display:flex;gap:6px;align-items:center"><span style="display:inline-flex;align-items:center;gap:3px;font-size:12.5px;color:var(--mut)">${ic('wallet', 13)}<b style="color:var(--ink)">${bn(x.tokens || 0)}</b></span><button class="btn ghost sm" onclick="adminTokens('${x.id}')">কয়েন</button><button class="btn ${x.verified ? '' : 'ghost'} sm" onclick="adminToggle('${x.id}','verified',${!!x.verified})">${x.verified ? 'ভেরিফাইড' : 'ভেরিফাই করো'}</button><button class="btn ${x.badge ? '' : 'ghost'} sm" onclick="adminToggle('${x.id}','badge',${!!x.badge})">${x.badge ? 'ব্যাজ সরাও' : 'ব্যাজ দাও'}</button></span>`)).join('')}</div>
+    <div style="padding:0 12px"><input class="field" placeholder="নাম বা ইউজারনেম দিয়ে খোঁজো" oninput="adminFilterUsers(this.value)"></div>
+    <div class="card" style="padding:6px 15px"><div id="admUserList">${adminUsersCache.length ? adminUsersCache.map(x => adminUserRow(x)).join('') : '<div class="empty">কোনো ব্যবহারকারী নেই</div>'}</div></div>
+    <div style="display:flex;gap:8px;padding:12px 12px 0"><button class="btn ghost sm" style="flex:1" onclick="adminCsv('users')">ব্যবহারকারী CSV ডাউনলোড</button><button class="btn ghost sm" style="flex:1" onclick="adminCsv('reports')">রিপোর্ট CSV ডাউনলোড</button></div>
+    <div class="seclabel">সাম্প্রতিক পোস্ট</div>
+    <div class="card" style="padding:6px 15px">${(posts.data || []).length ? (posts.data || []).map(x => { const a = prof(x.user_id); return `<div style="padding:9px 0;border-bottom:1px solid var(--line2)"><div style="font-size:13.5px"><b>${esc(a.name)}</b> <span style="color:var(--mut)">· ${timeAgo(x.created_at)}</span></div><div style="font-size:13.5px;color:var(--mut);margin:2px 0 6px">${esc((x.body || '').slice(0, 110)) || '<i>ছবির পোস্ট</i>'}</div><span style="display:flex;gap:7px"><button class="btn ghost sm" onclick="adminTogglePin('${x.id}',${!!x.feed_pinned})">${x.feed_pinned ? 'ফিডে পিন করা ✓' : 'ফিডে পিন করো'}</button><button class="btn sm" style="background:var(--danger)" onclick="adminDeletePostDirect('${x.id}')">পোস্ট মুছো</button></span></div>`; }).join('') : '<div class="empty">কোনো পোস্ট নেই</div>'}</div>
+    <div class="seclabel">সাম্প্রতিক মন্তব্য</div>
+    <div class="card" style="padding:6px 15px">${(cmts.data || []).length ? (cmts.data || []).map(x => { const a = prof(x.user_id); return `<div style="padding:8px 0;border-bottom:1px solid var(--line2)"><div style="font-size:13.5px"><b>${esc(a.name)}</b> <span style="color:var(--mut)">· ${timeAgo(x.created_at)}</span></div><div style="font-size:13.5px;color:var(--mut);margin:2px 0 5px">${esc((x.body || '').slice(0, 110))}</div><button class="btn sm" style="background:var(--danger)" onclick="adminDeleteComment('${x.id}')">মন্তব্য মুছো</button></div>`; }).join('') : '<div class="empty">কোনো মন্তব্য নেই</div>'}</div>
+    <div class="seclabel">গ্রুপসমূহ</div>
+    <div class="card" style="padding:6px 15px">${(grps.data || []).length ? (grps.data || []).map(x => `<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line2)"><div style="flex:1;min-width:0"><b style="font-size:14.5px">${esc(x.name || 'গ্রুপ')}</b><br><small style="color:var(--mut)">${bn(gCount[x.id] || 0)} সদস্য</small></div><button class="btn sm" style="background:var(--danger)" onclick="adminDeleteGroup('${x.id}')">মুছো</button></div>`).join('') : '<div class="empty">কোনো গ্রুপ নেই</div>'}</div>
+    <div class="seclabel">সাম্প্রতিক স্টোরি</div>
+    <div class="card" style="padding:6px 15px">${(strs.data || []).length ? (strs.data || []).map(x => { const a = prof(x.user_id); return `<div style="padding:8px 0;border-bottom:1px solid var(--line2)"><div style="font-size:13.5px"><b>${esc(a.name)}</b> <span style="color:var(--mut)">· ${timeAgo(x.created_at)}</span></div><div style="font-size:13.5px;color:var(--mut);margin:2px 0 5px">${esc((x.body || '').slice(0, 110)) || '<i>ছবির স্টোরি</i>'}</div><button class="btn sm" style="background:var(--danger)" onclick="adminDeleteStory('${x.id}')">স্টোরি মুছো</button></div>`; }).join('') : '<div class="empty">কোনো স্টোরি নেই</div>'}</div>
+    <div class="seclabel">বাজারের বিজ্ঞাপন</div>
+    <div class="card" style="padding:6px 15px">${(lsts.data || []).length ? (lsts.data || []).map(x => { const a = prof(x.user_id); return `<div style="padding:8px 0;border-bottom:1px solid var(--line2)"><div style="font-size:13.5px"><b>${esc(x.title || 'বিজ্ঞাপন')}</b> <span class="pill">${esc(x.category || '')}</span> <b style="color:var(--acc)">${x.price ? '৳' + bn(x.price) : 'ফ্রি'}</b></div><div style="font-size:13px;color:var(--mut);margin:2px 0 5px">${esc(a.name)} · ${timeAgo(x.created_at)}</div><button class="btn sm" style="background:var(--danger)" onclick="adminDeleteListing('${x.id}')">বিজ্ঞাপন মুছো</button></div>`; }).join('') : '<div class="empty">কোনো বিজ্ঞাপন নেই</div>'}</div>
+    <div class="seclabel">সাপোর্ট অনুরোধ</div>
+    <div class="card" style="padding:6px 15px">${supportReps.length ? supportReps.map(x => adminReportRow(x)).join('') : '<div class="empty">কোনো সাপোর্ট অনুরোধ নেই</div>'}</div>
+    <div class="seclabel">রিপোর্টসমূহ</div>
+    <div class="card" style="padding:6px 15px">${otherReps.length ? otherReps.map(x => adminReportRow(x)).join('') : '<div class="empty">কোনো রিপোর্ট নেই</div>'}</div>
   </div>`;
 }
 async function adminToggle(uid, field, cur){
@@ -3744,12 +3968,13 @@ async function renderSettings(){
     </div>
     <div class="seclabel">কমিউনিটি</div>
     <div class="card" style="padding:6px 15px">
-      <button class="menu-item" onclick="go('groups')">${ic('users')} গ্রুপ</button>
-      <button class="menu-item" onclick="go('events')">${ic('calendar')} ইভেন্ট</button>
-      <button class="menu-item" onclick="go('market')">${ic('bag')} আড্ডা বাজার</button>
-      <button class="menu-item" onclick="go('service')">${ic('hand')} সেবা বোর্ড (রক্ত · হারানো · চাকরি)</button>
-      <button class="menu-item" onclick="go('gov')">${ic('landmark')} সরকারি সেবা ও কর্নার</button>
-      ${localStorage.getItem('adda-kid') === '1' ? '' : `<button class="menu-item" onclick="go('dating')">${ic('heart')} মনের মানুষ</button>`}
+      ${featOn('groups') ? `<button class="menu-item" onclick="go('groups')">${ic('users')} গ্রুপ</button>` : ''}
+      ${featOn('pages') ? `<button class="menu-item" onclick="go('pages')">${ic('file')} পেজ</button>` : ''}
+      ${featOn('events') ? `<button class="menu-item" onclick="go('events')">${ic('calendar')} ইভেন্ট</button>` : ''}
+      ${featOn('market') ? `<button class="menu-item" onclick="go('market')">${ic('bag')} আড্ডা বাজার</button>` : ''}
+      ${featOn('service') ? `<button class="menu-item" onclick="go('service')">${ic('hand')} সেবা বোর্ড (রক্ত · হারানো · চাকরি)</button>` : ''}
+      ${featOn('gov') ? `<button class="menu-item" onclick="go('gov')">${ic('landmark')} সরকারি সেবা ও কর্নার</button>` : ''}
+      ${localStorage.getItem('adda-kid') === '1' || !featOn('dating') ? '' : `<button class="menu-item" onclick="go('dating')">${ic('heart')} মনের মানুষ</button>`}
     </div>
     <div class="seclabel">নিরাপত্তা ও প্রাইভেসি</div>
     <div class="card" style="padding:6px 15px">
@@ -3928,6 +4153,7 @@ const INTERESTS = ['গান','সিনেমা','ক্রিকেট','ব
 let deck = [], deckIdx = 0;
 async function renderDating(){
   if (localStorage.getItem('adda-kid') === '1') { toast('কিড মোডে এই অংশ বন্ধ আছে'); go('feed'); return; }
+  if (!featOn('dating')) { toast('এই সুবিধাটি আপাতত বন্ধ আছে'); go('feed'); return; }
   curView = 'dating'; renderShell();
   const { data: dp } = await sb.from('dating_profiles').select('*').eq('user_id', me.id).maybeSingle();
   if (!dp || !dp.active) {
